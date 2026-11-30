@@ -25,7 +25,6 @@ use App\Http\Controllers\SuratKeteranganController;
 
 use App\Http\Controllers\Admin\AdminPusatDashboardController;
 use App\Http\Controllers\Admin\AdminPusatVerifikasiController;
-use App\Http\Controllers\Admin\AdminMonitoringUptController;
 use App\Http\Controllers\Admin\AdminUptDashboardController;
 use App\Http\Controllers\Admin\AdminUptWawancaraController;
 use App\Http\Controllers\Admin\AdminUptSuratPenerimaanController;
@@ -37,6 +36,7 @@ use App\Http\Controllers\Admin\AdminUptRiwayatController;
 // ======================================================
 
 use App\Http\Controllers\Kepala\KepalaUptDashboardController;
+use App\Http\Controllers\Kepala\KepalaPusatDashboardController;
 
 
 // ======================================================
@@ -191,18 +191,13 @@ Route::middleware([
     'petugas.role:Admin Pusat',
 ])->prefix('admin-pusat')->name('admin-pusat.')->group(function () {
 
-    // Pilih unit kerja
-    Route::get('/pilih-unit', function () {
-        return view('admin.pusat.pilih-unit');
-    })->name('pilih-unit');
-
     // Dashboard Admin Pusat
     Route::get('/dashboard', [AdminPusatDashboardController::class, 'index'])
         ->name('dashboard');
 
-    // Dashboard Monitoring UPT TIKP khusus Admin Pusat
-    Route::get('/monitoring-upt', [AdminMonitoringUptController::class, 'index'])
-        ->name('upt-tikp');
+    // Ekspor Ringkasan Dashboard ke Excel
+    Route::get('/dashboard/export', [AdminPusatDashboardController::class, 'export'])
+        ->name('dashboard.export');
 
     // Verifikasi berkas
     Route::get('/verifikasi-berkas', [AdminPusatVerifikasiController::class, 'index'])
@@ -290,18 +285,29 @@ Route::middleware([
 });
 
 
+
 // ======================================================
 // KEPALA DINAS
 // ======================================================
 
-Route::middleware([
-    'auth:petugas',
-    'petugas.role:Kepala Dinas',
-])->prefix('kepala-dinas')->name('kepala-dinas.')->group(function () {
+Route::middleware(['auth:petugas','petugas.role:Kepala Dinas',])
+    ->prefix('kepala-dinas')->name('kepala-dinas.')->group(function () {
 
-    Route::get('/dashboard', function () {
-        return 'Dashboard Kepala Dinas';
-    })->name('dashboard');
+    // Dashboard Kepala Dinas
+    Route::get('/dashboard', [KepalaPusatDashboardController::class, 'index'])
+        ->name('dashboard');
+
+    // Monitoring Seleksi
+    Route::get('/monitoring-seleksi', [KepalaPusatDashboardController::class, 'monitoring'])
+        ->name('monitoring');
+
+    Route::get('/keputusan-surat', [KepalaPusatDashboardController::class,'keputusanSurat'])
+        ->name('keputusan-surat');
+
+    // Riwayat Peserta Lolos
+    Route::get('/riwayat-peserta-lolos', [KepalaPusatDashboardController::class,'riwayatPesertaLolos'])
+        ->name('riwayat-peserta-lolos');
+
 
 });
 

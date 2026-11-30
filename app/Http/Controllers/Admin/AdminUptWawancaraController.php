@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\HasilSeleksi;
 use App\Models\JadwalWawancara;
 use App\Models\Pengajuan;
 use App\Models\PeriodePenerimaan;
@@ -266,4 +267,72 @@ class AdminUptWawancaraController extends Controller
             ->route('admin-upt.wawancara')
             ->with('success', 'Jadwal wawancara berhasil disimpan.');
     }
+
+        /**
+         * Menyimpan keputusan akhir hasil wawancara peserta.
+         */
+        public function simpanHasil(Request $request, int $id): RedirectResponse
+        {
+            $admin = auth('petugas')->user();
+
+            // Validasi keputusan akhir.
+            $validated = $request->validate([
+                'status' => [
+                    'required',
+                    'in:Diterima,Ditolak',
+                ],
+                'catatan_disposisi' => [
+                    'nullable',
+                    'string',
+                    'max:2000',
+                ],
+            ]);
+
+            DB::transaction(function () use ($id, $admin, $validated) {
+
+                // Pastikan pengajuan masih berada pada tahap wawancara.
+                $pengajuan = Pengajuan::query()
+                    ->where('id_pengajuan', $id)
+                    ->where('tujuan_magang', 'UPT TIKP')
+                    ->where('status_pengajuan', 'Wawancara')
+                    ->lockForUpdate()
+                    ->firstOrFail();
+
+                // Pastikan pengajuan memiliki jadwal wawancara.
+                $pengajuan->jadwalWawancara()
+                    ->where('status_pelaksanaan', 'Dijadwalkan')
+                    ->firstOrFail();
+
+                // Sesuaikan nilai keputusan pimpinan dengan enum database.
+                $keputusanPimpinan = $validated['status'] === 'Diterima'
+                    ? 'Disetujui / ACC'
+                    : 'Ditolak';
+
+                // Simpan atau perbarui hasil seleksi.
+                HasilSeleksi::updateOrCreate(
+                    [
+                        'id_pengajuan' => $pengajuan->id_pengajuan,
+                    ],
+                    [
+                        'id_petugas_input' => $admin->id_petugas,
+                        'keputusan_pimpinan' => $keputusanPimpinan,
+                        'catatan_disposisi' => $validated['catatan_disposisi'] ?? null,
+                        'status' => $validated['status'],
+                        'tanggal_penetapan' => now()->toDateString(),
+                    ]
+                );
+
+                // Perbarui status pengajuan sesuai hasil seleksi.
+                $pengajuan->update([
+                    'status_pengajuan' => $validated['status'],
+                ]);
+            });
+
+            return redirect()
+                ->route('admin-upt.wawancara')
+                ->with(
+                    'success',
+                    'Hasil wawancara berhasil ditetapkan sebagai ' . $validated['status'] . '.'
+                );
+        }
 }

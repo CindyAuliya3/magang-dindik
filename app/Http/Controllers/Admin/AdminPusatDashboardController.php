@@ -5,33 +5,48 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Pengajuan;
 use App\Models\PeriodePenerimaan;
+use App\Exports\DashboardAdminPusatExport;
 use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
 
 class AdminPusatDashboardController extends Controller
 {
     public function index(Request $request)
     {
-        // Validasi filter periode
+        // Validasi filter periode dan jenjang
         $request->validate([
             'periode' => [
                 'nullable',
                 'integer',
                 'exists:periode_penerimaan,id_periode',
             ],
+            'jenjang' => [
+                'nullable',
+                'in:semua,MAHASISWA,SMK',
+            ],
         ]);
 
-        // Mengambil periode yang dipilih
+        // Mengambil filter yang dipilih
         $periodeTerpilih = $request->query('periode');
+        $jenjangTerpilih = $request->query('jenjang', 'semua');
 
         // Mengambil seluruh daftar periode
         $daftarPeriode = PeriodePenerimaan::query()
             ->orderByDesc('tanggal_mulai')
             ->get();
 
-        // Query dasar pengajuan
+        // Query dasar pengajuan berdasarkan periode dan jenjang
         $pengajuanDasar = Pengajuan::query()
             ->when($periodeTerpilih, function ($query) use ($periodeTerpilih) {
                 $query->where('id_periode', $periodeTerpilih);
+            })
+            ->when($jenjangTerpilih !== 'semua', function ($query) use ($jenjangTerpilih) {
+                $query->whereHas('peserta', function ($pesertaQuery) use ($jenjangTerpilih) {
+                    $pesertaQuery->where(
+                        'jenjang_pendidikan',
+                        $jenjangTerpilih
+                    );
+                });
             });
 
         // Total seluruh pengajuan
@@ -42,9 +57,22 @@ class AdminPusatDashboardController extends Controller
             ->where('status_pengajuan', 'Diajukan')
             ->count();
 
-        // Pengajuan yang sudah terverifikasi
+        // Pengajuan yang sudah lolos verifikasi Admin Pusat
         $berkasTerverifikasi = (clone $pengajuanDasar)
-            ->where('status_pengajuan', 'Terverifikasi')
+            ->whereIn('status_pengajuan', [
+                'Terverifikasi',
+                'Wawancara',
+                'Diterima',
+            ])
+            ->count();
+
+        // Pengajuan yang sudah diteruskan ke UPT TIKP
+        $totalBerkasDiteruskan = (clone $pengajuanDasar)
+            ->whereIn('status_pengajuan', [
+                'Terverifikasi',
+                'Wawancara',
+                'Diterima',
+            ])
             ->count();
 
         // Pengajuan yang ditolak
@@ -52,6 +80,7 @@ class AdminPusatDashboardController extends Controller
             ->where('status_pengajuan', 'Ditolak')
             ->count();
 
+        // Mengambil data komposisi pendidikan
         $dataPendidikan = (clone $pengajuanDasar)
             ->with('peserta:id_peserta,jenjang_pendidikan')
             ->get();
@@ -64,6 +93,7 @@ class AdminPusatDashboardController extends Controller
             })
             ->map(fn ($items) => $items->count());
 
+        // Mengambil antrean verifikasi sesuai filter
         $daftarAntrean = (clone $pengajuanDasar)
             ->with(['peserta', 'periode'])
             ->where('status_pengajuan', 'Diajukan')
@@ -74,12 +104,39 @@ class AdminPusatDashboardController extends Controller
         return view('admin.pusat.dashboard', compact(
             'daftarPeriode',
             'periodeTerpilih',
+            'jenjangTerpilih',
             'totalPengajuan',
             'antreanVerifikasi',
             'berkasTerverifikasi',
             'pengajuanDitolak',
+            'totalBerkasDiteruskan',
             'komposisiPendidikan',
             'daftarAntrean'
         ));
     }
+
+    // Ekspor ringkasan dashboard ke Excel
+    public function export(Request $request)
+    {
+        $request->validate([
+            'periode' => [
+                'nullable',
+                'integer',
+                'exists:periode_penerimaan,id_periode',
+            ],
+            'jenjang' => [
+                'nullable',
+                'in:semua,MAHASISWA,SMK',
+            ],
+        ]);
+
+        $periode = $request->query('periode');
+        $jenjang = $request->query('jenjang', 'semua');
+
+        return Excel::download(
+            new DashboardAdminPusatExport($periode, $jenjang),
+            'ringkasan-dashboard-pemadik.xlsx'
+        );
+    }
 }
+

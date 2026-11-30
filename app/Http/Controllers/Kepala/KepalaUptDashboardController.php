@@ -204,6 +204,12 @@ class KepalaUptDashboardController extends Controller
         $tab = $request->query('tab', 'semua');
 
         $statusFilter = $request->query('status', '');
+        
+        $tujuanFilter = $request->query('tujuan', 'semua');
+
+        if (!in_array($tujuanFilter, ['semua', 'UPT TIKP'], true)) {
+            $tujuanFilter = 'semua';
+        }
 
         // 5. Query dasar pengajuan UPT TIKP
         $query = Pengajuan::query()

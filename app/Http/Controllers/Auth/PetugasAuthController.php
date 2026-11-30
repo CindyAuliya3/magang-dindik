@@ -63,7 +63,7 @@ class PetugasAuthController extends Controller
 
         // Redirect berdasarkan role.
         $redirectRoute = match ($petugas->role) {
-            'Admin Pusat' => 'admin-pusat.pilih-unit',
+            'Admin Pusat' => 'admin-pusat.dashboard',
             'Admin UPT TIKP' => 'admin-upt.dashboard',
             'Kepala Dinas' => 'kepala-dinas.dashboard',
             'Kepala UPT TIKP' => 'kepala-upt.dashboard',

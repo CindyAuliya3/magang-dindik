@@ -10,7 +10,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-        * {
+        *,
+        *::before,
+        *::after {
             box-sizing: border-box;
         }
 
@@ -29,16 +31,16 @@
             margin: 0;
             background: var(--bg);
             color: var(--text);
-            font-family: 'Inter', Arial, sans-serif;
+            font-family: 'Inter', Arial, Helvetica, sans-serif;
         }
 
         .app {
             display: grid;
-            grid-template-columns: 230px minmax(0, 1fr);
+            grid-template-columns: 222px minmax(0, 1fr);
             min-height: 100vh;
         }
 
-        /* ================= SIDEBAR ================= */
+        /* ================= SIDEBAR (sama dengan dashboard UPT) ================= */
         .sidebar {
             position: sticky;
             top: 0;
@@ -51,27 +53,28 @@
             color: white;
         }
 
-        .sidebar::before,
-        .sidebar::after {
+        .sidebar::before {
             content: "";
             position: absolute;
-            border-radius: 50%;
-            background: rgba(255,255,255,.07);
-            pointer-events: none;
-        }
-
-        .sidebar::before {
-            top: 56px;
+            top: 70px;
             right: -70px;
             width: 190px;
             height: 190px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.07);
+            pointer-events: none;
         }
 
         .sidebar::after {
+            content: "";
+            position: absolute;
             bottom: -60px;
             left: -60px;
             width: 300px;
             height: 300px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.07);
+            pointer-events: none;
         }
 
         .sidebar > * {
@@ -84,7 +87,7 @@
             align-items: center;
             gap: 10px;
             padding: 0 6px;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
         }
 
         .brand-logo {
@@ -102,8 +105,9 @@
 
         .brand-sub {
             margin-top: 3px;
-            color: rgba(255,255,255,.8);
+            color: rgba(255, 255, 255, 0.8);
             font-size: 10px;
+            line-height: 1.4;
         }
 
         .nav {
@@ -117,11 +121,16 @@
             align-items: center;
             gap: 12px;
             padding: 11px 14px;
+            border: 0;
             border-radius: 10px;
+            background: none;
             color: white;
+            font-family: inherit;
             font-size: 12px;
-            font-weight: 500;
+            font-weight: 600;
             text-decoration: none;
+            text-align: left;
+            cursor: pointer;
         }
 
         .nav-link svg {
@@ -131,18 +140,19 @@
         }
 
         .nav-link:hover {
-            background: rgba(255,255,255,.12);
+            background: rgba(255, 255, 255, 0.12);
         }
 
         .nav-link.active {
             background: white;
             color: var(--blue2);
             font-weight: 700;
-            box-shadow: 0 2px 6px rgba(0,0,0,.12);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
         }
 
+        /* Khusus admin pusat: menu yang belum aktif */
         .nav-link.disabled {
-            color: rgba(255,255,255,.5);
+            color: rgba(255, 255, 255, 0.75);
             cursor: not-allowed;
         }
 
@@ -150,7 +160,22 @@
             background: none;
         }
 
-        /* ================= MAIN & TOPBAR ================= */
+        .nav-bottom {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: auto;
+        }
+
+        .nav-bottom form {
+            margin: 0;
+        }
+
+        .nav-bottom .nav-link {
+            width: 100%;
+        }
+
+        /* ================= MAIN & TOPBAR (sama dengan dashboard UPT) ================= */
         .main {
             display: flex;
             flex-direction: column;
@@ -164,14 +189,16 @@
             justify-content: space-between;
             gap: 12px;
             padding: 12px 28px;
-            border-bottom: 2px solid #1a5fe0;
-            background: linear-gradient(90deg, #fff 0%, #fff 50%, #e6eeff 100%);
+            border-bottom: 1px solid #e3e8f5;
+            background: linear-gradient(90deg, #fff 0%, #fff 55%, #eaf1ff 100%);
+            box-shadow: 0 2px 4px rgba(25, 35, 70, 0.05);
         }
 
         .topbar-title {
             margin: 0;
             font-size: 15px;
             font-weight: 700;
+            line-height: 1.2;
         }
 
         .topbar-sub {
@@ -185,12 +212,21 @@
         .topbar-right {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 16px;
         }
 
         .bell {
-            display: inline-flex;
-            color: #64748b;
+            display: flex;
+            padding: 4px;
+            border: 0;
+            background: none;
+            color: #4a4e63;
+            cursor: pointer;
+        }
+
+        .bell svg {
+            width: 17px;
+            height: 17px;
         }
 
         .user {
@@ -200,7 +236,8 @@
         }
 
         .user-info {
-            line-height: 1.4;
+            text-align: right;
+            line-height: 1.35;
         }
 
         .user-name {
@@ -209,8 +246,9 @@
         }
 
         .user-role {
-            color: #94a3b8;
+            color: var(--muted);
             font-size: 9px;
+            font-weight: 500;
         }
 
         .avatar {
@@ -221,7 +259,7 @@
             height: 32px;
             border-radius: 50%;
             background: var(--blue2);
-            color: white;
+            color: #fff;
             font-size: 10px;
             font-weight: 700;
         }
@@ -329,7 +367,7 @@
             border: 1px solid var(--border);
             border-radius: 14px;
             background: white;
-            box-shadow: 0 2px 6px rgba(25,35,70,.06);
+            box-shadow: 0 2px 6px rgba(25, 35, 70, .06);
         }
 
         /* ================= FILTER ================= */
@@ -381,7 +419,7 @@
 
         .filter-select:focus {
             border-color: var(--blue2);
-            box-shadow: 0 0 0 3px rgba(10,86,214,.1);
+            box-shadow: 0 0 0 3px rgba(10, 86, 214, .1);
         }
 
         .filter-select:disabled {
@@ -445,7 +483,7 @@
             border: 1px solid var(--border);
             border-radius: 14px;
             background: white;
-            box-shadow: 0 2px 6px rgba(25,35,70,.06);
+            box-shadow: 0 2px 6px rgba(25, 35, 70, .06);
         }
 
         .stat-top {
@@ -498,7 +536,7 @@
 
         .stat-card.primary {
             border-color: #c7dcff;
-            box-shadow: 0 3px 10px rgba(10,86,214,.12);
+            box-shadow: 0 3px 10px rgba(10, 86, 214, .12);
         }
 
         .stat-card.primary .stat-title,
@@ -615,7 +653,7 @@
             margin-bottom: 10px;
             border: 1px solid #edf0f5;
             border-radius: 11px;
-            box-shadow: 0 1px 3px rgba(25,35,70,.04);
+            box-shadow: 0 1px 3px rgba(25, 35, 70, .04);
         }
 
         .status-heading {
@@ -702,7 +740,7 @@
             padding: 10px 12px;
             border: 1px solid #edf0f5;
             border-radius: 11px;
-            box-shadow: 0 1px 3px rgba(25,35,70,.04);
+            box-shadow: 0 1px 3px rgba(25, 35, 70, .04);
         }
 
         .queue-avatar {
@@ -783,9 +821,22 @@
                 padding: 14px 12px;
             }
 
-            .nav {
+            .brand {
+                margin-bottom: 14px;
+            }
+
+            .nav,
+            .nav-bottom {
                 flex-direction: row;
                 flex-wrap: wrap;
+            }
+
+            .nav-bottom {
+                margin-top: 10px;
+            }
+
+            .nav-bottom .nav-link {
+                width: auto;
             }
 
             .topbar {
@@ -805,6 +856,10 @@
         @media (max-width: 600px) {
             .stats-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .topbar-title {
+                font-size: 13px;
             }
 
             .user-info {
@@ -837,7 +892,9 @@
         'clipboard' => '<rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h4"></path>',
         'award' => '<circle cx="12" cy="9" r="5"></circle><path d="m8.7 13.5-1.2 7 4.5-2.5 4.5 2.5-1.2-7"></path>',
         'history' => '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5M12 7v5l3 2"></path>',
-        'bell' => '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path>',
+        'help' => '<circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7"></path><circle cx="12" cy="17" r=".5"></circle>',
+        'logout' => '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5M21 12H9"></path>',
+        'bell' => '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>',
         'bell-ring' => '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0M2 8c0-2.2.7-4.3 2-6M22 8a10 10 0 0 0-2-6"></path>',
         'download' => '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path>',
         'folder' => '<path d="M3 8V6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v2"></path><path d="M3 10h19l-2 8a2 2 0 0 1-2 1.5H5a2 2 0 0 1-2-2z"></path>',
@@ -887,9 +944,9 @@
     $totalPendidikan = $jumlahMahasiswa + $jumlahSMK + $jumlahTidakDiketahui;
 
     $daftarStatus = [
-        ['icon' => 'file',     'label' => 'Menunggu verifikasi (antrean)',          'jumlah' => $antreanVerifikasi],
+        ['icon' => 'file',     'label' => 'Menunggu verifikasi (antrean)',            'jumlah' => $antreanVerifikasi],
         ['icon' => 'cap',      'label' => 'Lolos verifikasi, diteruskan ke UPT TIKP', 'jumlah' => $berkasTerverifikasi],
-        ['icon' => 'x-circle', 'label' => 'Ditolak (dokumen tidak sesuai)',          'jumlah' => $pengajuanDitolak],
+        ['icon' => 'x-circle', 'label' => 'Ditolak (dokumen tidak sesuai)',           'jumlah' => $pengajuanDitolak],
     ];
 
     $daftarJenjang = [
@@ -900,17 +957,14 @@
 
 <div class="app">
 
-    <!-- SIDEBAR -->
+    {{-- ============ SIDEBAR ============ --}}
     <aside class="sidebar">
 
         <div class="brand">
-            <img
-                class="brand-logo"
-                src="{{ asset('images/logo.png') }}"
-                alt="Logo Dinas Pendidikan Jawa Timur"
-                onerror="this.style.display='none'"
-            >
-
+            <img class="brand-logo"
+                 src="{{ asset('images/logo.png') }}"
+                 alt="Logo Dinas Pendidikan Jawa Timur"
+                 onerror="this.style.display='none'">
             <div>
                 <div class="brand-title">Dindik Jatim</div>
                 <div class="brand-sub">Dinas Pusat</div>
@@ -918,72 +972,63 @@
         </div>
 
         <nav class="nav" aria-label="Menu utama">
-
             <a href="{{ route('admin-pusat.dashboard') }}" class="nav-link active" aria-current="page">
-                {!! $svg('grid') !!}
-                Dashboard
+                {!! $svg('grid') !!} Dashboard
             </a>
-
-            <a href="{{ route('admin-pusat.verifikasi-berkas') }}"
-                class="nav-link">
-                {!! $svg('verify') !!}
-                Verifikasi Berkas
+            <a href="{{ route('admin-pusat.verifikasi-berkas') }}" class="nav-link">
+                {!! $svg('verify') !!} Verifikasi Berkas
             </a>
-
             <a href="#" class="nav-link disabled" aria-disabled="true" onclick="return false;">
-                {!! $svg('users') !!}
-                Seleksi Wawancara
+                {!! $svg('users') !!} Seleksi Wawancara
             </a>
-
             <a href="#" class="nav-link disabled" aria-disabled="true" onclick="return false;">
-                {!! $svg('clipboard') !!}
-                Surat Penerimaan
+                {!! $svg('clipboard') !!} Surat Penerimaan
             </a>
-
             <a href="#" class="nav-link disabled" aria-disabled="true" onclick="return false;">
-                {!! $svg('award') !!}
-                Penerbitan Sertifikat
+                {!! $svg('award') !!} Penerbitan Sertifikat
             </a>
-
             <a href="{{ route('admin-pusat.riwayat') }}" class="nav-link">
-                {!! $svg('history') !!}
-                Riwayat
+                {!! $svg('history') !!} Riwayat
             </a>
-
         </nav>
+
+        <div class="nav-bottom">
+            <a href="#" class="nav-link">{!! $svg('help') !!} Bantuan</a>
+            <form action="{{ route('petugas.logout') }}" method="POST">
+                @csrf
+                <button type="submit" class="nav-link">{!! $svg('logout') !!} Keluar</button>
+            </form>
+        </div>
 
     </aside>
 
-    <!-- MAIN -->
+    {{-- ============ MAIN ============ --}}
     <div class="main">
 
-        <!-- TOPBAR -->
+        {{-- TOPBAR --}}
         <header class="topbar">
-
             <div>
                 <h2 class="topbar-title">Portal Magang Dinas Pendidikan</h2>
                 <p class="topbar-sub">PROVINSI JAWA TIMUR</p>
             </div>
 
             <div class="topbar-right">
-                <span class="bell">{!! $svg('bell') !!}</span>
+                <button type="button" class="bell" aria-label="Notifikasi">{!! $svg('bell') !!}</button>
 
                 <div class="user">
-                    <div class="avatar">{{ $inisial ?: 'AP' }}</div>
-
                     <div class="user-info">
                         <div class="user-name">{{ $namaAdmin }}</div>
                         <div class="user-role">Sekretariat</div>
                     </div>
+                    <div class="avatar">{{ $inisial ?: 'AP' }}</div>
                 </div>
             </div>
-
         </header>
 
-        <!-- KONTEN -->
+        {{-- KONTEN --}}
         <main class="content">
 
-            <!-- WELCOME -->
+            {{-- WELCOME --}}
             <section class="welcome">
 
                 <div>
@@ -1001,12 +1046,13 @@
                 </div>
 
                 <div class="welcome-actions">
-                    <button type="button" class="btn btn-outline" onclick="window.print()">
+                    <a href="{{ route('admin-pusat.dashboard.export', request()->only(['periode', 'jenjang'])) }}"
+                       class="btn btn-outline">
                         {!! $svg('download') !!}
                         Ekspor Ringkasan
-                    </button>
+                    </a>
 
-                    <a href="#" class="btn">
+                    <a href="{{ route('admin-pusat.verifikasi-berkas') }}" class="btn">
                         {!! $svg('verify') !!}
                         Mulai Verifikasi ({{ $antreanVerifikasi }})
                     </a>
@@ -1014,7 +1060,7 @@
 
             </section>
 
-            <!-- FILTER GLOBAL -->
+            {{-- FILTER GLOBAL --}}
             <section class="panel filter-card">
 
                 <form method="GET" action="{{ route('admin-pusat.dashboard') }}">
@@ -1044,8 +1090,18 @@
 
                         <span class="filter-label">Jenjang:</span>
 
-                        <select class="filter-select" disabled>
-                            <option>Semua Jenjang (D3/D4/S1 &amp; SMK)</option>
+                        <select name="jenjang" class="filter-select" onchange="this.form.submit()">
+                            <option value="semua" @selected($jenjangTerpilih === 'semua')>
+                                Semua Jenjang (D3/D4/S1 &amp; SMK)
+                            </option>
+
+                            <option value="MAHASISWA" @selected($jenjangTerpilih === 'MAHASISWA')>
+                                Perguruan Tinggi (D3/D4/S1)
+                            </option>
+
+                            <option value="SMK" @selected($jenjangTerpilih === 'SMK')>
+                                SMK
+                            </option>
                         </select>
 
                     </div>
@@ -1067,7 +1123,7 @@
 
             </section>
 
-            <!-- STATISTIK -->
+            {{-- STATISTIK --}}
             <section class="stats-grid">
 
                 <article class="stat-card">
@@ -1111,16 +1167,16 @@
                         <span class="stat-title">Total Berkas Diteruskan</span>
                         <span class="stat-icon">{!! $svg('globe') !!}</span>
                     </div>
-                    <div class="stat-number">{{ number_format($berkasTerverifikasi, 0, ',', '.') }}</div>
+                    <div class="stat-number">{{ number_format($totalBerkasDiteruskan, 0, ',', '.') }}</div>
                     <div class="stat-description">Berkas lolos verifikasi Admin Pusat</div>
                 </article>
 
             </section>
 
-            <!-- ISI DASHBOARD -->
+            {{-- ISI DASHBOARD --}}
             <section class="dashboard-grid">
 
-                <!-- STATUS VERIFIKASI -->
+                {{-- STATUS VERIFIKASI --}}
                 <div class="panel panel-body">
 
                     <div class="panel-header">
@@ -1169,10 +1225,10 @@
 
                 </div>
 
-                <!-- KOLOM KANAN -->
+                {{-- KOLOM KANAN --}}
                 <div class="right-column">
 
-                    <!-- KOMPOSISI JENJANG -->
+                    {{-- KOMPOSISI JENJANG --}}
                     <div class="panel panel-body">
 
                         <div class="panel-header">
@@ -1234,7 +1290,7 @@
 
                     </div>
 
-                    <!-- ANTREAN CEPAT -->
+                    {{-- ANTREAN CEPAT --}}
                     <div class="panel panel-body">
 
                         <div class="panel-header">
@@ -1244,7 +1300,7 @@
                                 <div class="panel-subtitle">Validasi berkas prioritas masuk</div>
                             </div>
 
-                            <a href="#" class="panel-link">
+                            <a href="{{ route('admin-pusat.verifikasi-berkas') }}" class="panel-link">
                                 Semua ({{ $antreanVerifikasi }}) &rarr;
                             </a>
 

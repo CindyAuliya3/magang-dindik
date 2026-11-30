@@ -23,7 +23,7 @@ class AdminPusatVerifikasiController extends Controller
             'q' => ['nullable', 'string', 'max:100'],
             'status' => [
                 'nullable',
-                'in:semua,Diajukan,Terverifikasi,Ditolak',
+                'in:semua,Diajukan,lolos,Ditolak',
             ],
         ]);
 
@@ -39,7 +39,13 @@ class AdminPusatVerifikasiController extends Controller
             },
         ])->where('tujuan_magang', 'UPT TIKP');
 
-        if ($status !== 'semua') {
+        if ($status === 'lolos') {
+            $query->whereIn('status_pengajuan', [
+                'Terverifikasi',
+                'Wawancara',
+                'Diterima',
+            ]);
+        } elseif ($status !== 'semua') {
             $query->where('status_pengajuan', $status);
         }
 
@@ -252,6 +258,7 @@ class AdminPusatVerifikasiController extends Controller
             ->with('success', 'Pengajuan berhasil ditolak. Hasil pemeriksaan dicatat untuk peserta.');
     }
 
+    
     /**
      * Riwayat pemeriksaan berkas Admin Pusat.
      */
@@ -265,7 +272,7 @@ class AdminPusatVerifikasiController extends Controller
             ],
             'status' => [
                 'nullable',
-                'in:semua,Terverifikasi,Ditolak',
+                'in:semua,diteruskan,Ditolak',
             ],
         ]);
 
@@ -288,16 +295,26 @@ class AdminPusatVerifikasiController extends Controller
             $queryDasar->where('id_periode', $periodeTerpilih);
         }
 
+        // Total seluruh pengajuan pada periode terpilih.
         $totalBerkas = (clone $queryDasar)->count();
 
+        // Berkas yang sudah lolos verifikasi dan diteruskan ke UPT TIKP.
+        $statusDiteruskan = [
+            'Terverifikasi',
+            'Wawancara',
+            'Diterima',
+        ];
+
         $diteruskanKeUpt = (clone $queryDasar)
-            ->where('status_pengajuan', 'Terverifikasi')
+            ->whereIn('status_pengajuan', $statusDiteruskan)
             ->count();
 
+        // Berkas yang masih menunggu pemeriksaan Admin Pusat.
         $menungguVerifikasi = (clone $queryDasar)
             ->where('status_pengajuan', 'Diajukan')
             ->count();
 
+        // Berkas yang ditolak Admin Pusat.
         $ditolak = (clone $queryDasar)
             ->where('status_pengajuan', 'Ditolak')
             ->count();
@@ -306,8 +323,14 @@ class AdminPusatVerifikasiController extends Controller
 
         $queryRiwayat = clone $queryDasar;
 
-        if ($status !== 'semua') {
-            $queryRiwayat->where('status_pengajuan', $status);
+        // Filter berdasarkan tab yang dipilih.
+        if ($status === 'diteruskan') {
+            $queryRiwayat->whereIn(
+                'status_pengajuan',
+                $statusDiteruskan
+            );
+        } elseif ($status === 'Ditolak') {
+            $queryRiwayat->where('status_pengajuan', 'Ditolak');
         }
 
         $daftarRiwayat = $queryRiwayat

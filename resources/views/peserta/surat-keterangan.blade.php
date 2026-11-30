@@ -716,7 +716,7 @@
 <aside class="sidebar">
     <div class="brand">
         <img
-            src="{{ asset('images/logo-jatim.png') }}"
+            src="{{ asset('images/logo.png') }}"
             alt="Logo Dinas Pendidikan Jawa Timur"
             class="brand-logo"
             onerror="this.style.display='none'"

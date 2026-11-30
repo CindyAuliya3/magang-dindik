@@ -837,18 +837,23 @@
 
         <nav class="nav" aria-label="Menu utama">
 
-            <a href="{{ route('kepala-upt.dashboard') }}" class="nav-link">
+            <a href="{{ route('kepala-dinas.dashboard') }}"
+            class="nav-link">
                 {!! $svg('grid') !!}
                 Dashboard
             </a>
 
-            <a href="{{ route('kepala-upt.monitoring') }}" class="nav-link active" aria-current="page">
+            <a href="{{ route('kepala-dinas.monitoring') }}"
+            class="nav-link active"
+            aria-current="page">
                 {!! $svg('tasks') !!}
                 Monitoring Seleksi
             </a>
 
-            <a href="{{ route('kepala-upt.keputusan-surat') }}" class="nav-link">
-                {!! $svg('clipboard') !!} Keputusan &amp; Surat
+            <a href="{{ route('kepala-dinas.keputusan-surat') }}"
+            class="nav-link">
+                {!! $svg('clipboard') !!}
+                Keputusan &amp; Surat
             </a>
 
         </nav>
