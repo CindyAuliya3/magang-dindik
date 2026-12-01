@@ -243,6 +243,15 @@ Route::middleware([
     Route::get('/dashboard', [AdminUptDashboardController::class, 'index'])
         ->name('dashboard');
 
+    // Ekspor Rekap Dashboard UPT
+    Route::get('/dashboard/export', [AdminUptDashboardController::class, 'export'])
+        ->name('dashboard.export');
+
+    // Simulasi penerimaan magang
+    Route::get('/simulasi-penerimaan', function () {
+        return view('admin.upt.simulasi-penerimaan');
+    })->name('simulasi');
+
     // Seleksi wawancara
     Route::get('/seleksi-wawancara', [AdminUptWawancaraController::class, 'index'])
         ->name('wawancara');
@@ -253,6 +262,11 @@ Route::middleware([
 
     Route::post('/seleksi-wawancara/{id}/atur-jadwal', [AdminUptWawancaraController::class, 'store'])
         ->name('wawancara.simpan-jadwal');
+
+    Route::get(
+        '/seleksi-wawancara/{id}/detail',
+        [AdminUptWawancaraController::class, 'detail']
+    )->name('wawancara.detail');
 
 
     // Surat penerimaan
@@ -265,15 +279,14 @@ Route::middleware([
     Route::post('/surat-penerimaan/{id}/kelola', [AdminUptSuratPenerimaanController::class, 'store'])
         ->name('surat-penerimaan.store');
 
+    Route::post('/surat-penerimaan/{id}/tolak', [AdminUptSuratPenerimaanController::class, 'tolak'])
+        ->name('surat-penerimaan.tolak');
+
 
     // Penerbitan sertifikat
     Route::get('/penerbitan-sertifikat', [AdminUptSertifikatController::class, 'index'])
         ->name('sertifikat');
 
-    Route::get(
-        '/seleksi-wawancara/{id}/detail',
-        [AdminUptWawancaraController::class, 'detail']
-    )->name('wawancara.detail');
 
     // Riwayat
     Route::get('/riwayat', [AdminUptRiwayatController::class, 'index'])
@@ -283,7 +296,6 @@ Route::middleware([
         ->name('riwayat.export');
 
 });
-
 
 
 // ======================================================

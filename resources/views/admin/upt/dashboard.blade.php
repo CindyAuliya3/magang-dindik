@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a56d6">
     <title>Dashboard Admin UPT TIKP | Dindik Jatim</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,13 +20,18 @@
         :root {
             --blue: #0b3d9e;
             --blue2: #0a56d6;
+            --blue-hover: #0847b5;
             --text: #20212b;
             --muted: #606477;
-            --border: #e1e5ee;
+            --soft: #8992a5;
+            --border: #d9dce8;
             --bg: #f7f6ff;
-            --green: #16a34a;
-            --orange: #ea580c;
-            --red: #dc2626;
+            --red: #c52c2c;
+            --sidebar-w: 260px;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
         }
 
         body {
@@ -32,22 +39,37 @@
             background: var(--bg);
             color: var(--text);
             font-family: 'Inter', Arial, Helvetica, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        select {
+            font-family: inherit;
         }
 
         .app {
             display: grid;
-            grid-template-columns: 222px minmax(0, 1fr);
+            grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
             min-height: 100vh;
         }
 
-        /* ================= SIDEBAR (sama dengan dashboard peserta) ================= */
+        /* ================= SIDEBAR ================= */
         .sidebar {
             position: sticky;
             top: 0;
             display: flex;
             flex-direction: column;
             height: 100vh;
-            padding: 14px 10px 18px;
+            padding: 24px 14px 32px;
             overflow: hidden;
             background: linear-gradient(180deg, #0a5be0 0%, #0050cf 100%);
             color: white;
@@ -56,10 +78,10 @@
         .sidebar::before {
             content: "";
             position: absolute;
-            top: 70px;
-            right: -70px;
-            width: 190px;
-            height: 190px;
+            top: 90px;
+            right: -80px;
+            width: 210px;
+            height: 210px;
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.07);
             pointer-events: none;
@@ -68,10 +90,10 @@
         .sidebar::after {
             content: "";
             position: absolute;
-            bottom: -60px;
-            left: -60px;
-            width: 300px;
-            height: 300px;
+            bottom: -70px;
+            left: -70px;
+            width: 330px;
+            height: 330px;
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.07);
             pointer-events: none;
@@ -87,12 +109,12 @@
             align-items: center;
             gap: 10px;
             padding: 0 6px;
-            margin-bottom: 22px;
+            margin-bottom: 26px;
         }
 
         .brand-logo {
-            width: 40px;
-            height: 56px;
+            width: 52px;
+            height: 76px;
             flex-shrink: 0;
             object-fit: contain;
         }
@@ -105,7 +127,7 @@
 
         .brand-sub {
             margin-top: 3px;
-            color: rgba(255, 255, 255, 0.8);
+            color: rgba(255, 255, 255, 0.82);
             font-size: 10px;
             line-height: 1.4;
         }
@@ -113,34 +135,40 @@
         .nav {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
         }
 
         .nav-link {
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 11px 14px;
+            padding: 12px 16px;
             border: 0;
             border-radius: 10px;
             background: none;
             color: white;
             font-family: inherit;
-            font-size: 12px;
+            font-size: 14px;
             font-weight: 600;
+            line-height: 1.2;
             text-decoration: none;
             text-align: left;
             cursor: pointer;
         }
 
         .nav-link svg {
-            width: 16px;
-            height: 16px;
+            width: 18px;
+            height: 18px;
             flex-shrink: 0;
         }
 
         .nav-link:hover {
             background: rgba(255, 255, 255, 0.12);
+        }
+
+        .nav-link:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 2px;
         }
 
         .nav-link.active {
@@ -153,7 +181,7 @@
         .nav-bottom {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
             margin-top: auto;
         }
 
@@ -165,7 +193,12 @@
             width: 100%;
         }
 
-        /* ================= TOPBAR ================= */
+        /* Overlay menu (hanya HP/tablet) */
+        .scrim {
+            display: none;
+        }
+
+        /* ================= MAIN & TOPBAR ================= */
         .main {
             display: flex;
             flex-direction: column;
@@ -174,27 +207,65 @@
         }
 
         .topbar {
+            position: relative;
+            z-index: 5;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
+            min-height: 66px;
             padding: 12px 28px;
-            border-bottom: 1px solid #e3e8f5;
+            border-bottom: 2px solid var(--blue2);
             background: linear-gradient(90deg, #fff 0%, #fff 55%, #eaf1ff 100%);
             box-shadow: 0 2px 4px rgba(25, 35, 70, 0.05);
         }
 
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .topbar-left > div {
+            min-width: 0;
+        }
+
+        .menu-btn {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            padding: 0;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #fff;
+            color: var(--blue2);
+            cursor: pointer;
+        }
+
+        .menu-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
         .topbar-title {
             margin: 0;
-            font-size: 15px;
+            overflow: hidden;
+            color: var(--text);
+            font-size: 16px;
             font-weight: 700;
-            line-height: 1.2;
+            line-height: 1.25;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         .topbar-sub {
             margin: 3px 0 0;
             color: var(--muted);
-            font-size: 8px;
+            font-size: 9px;
             font-weight: 600;
             letter-spacing: 1px;
         }
@@ -202,7 +273,8 @@
         .topbar-right {
             display: flex;
             align-items: center;
-            gap: 16px;
+            flex-shrink: 0;
+            gap: 18px;
         }
 
         .bell {
@@ -215,8 +287,8 @@
         }
 
         .bell svg {
-            width: 17px;
-            height: 17px;
+            width: 18px;
+            height: 18px;
         }
 
         .user {
@@ -227,17 +299,17 @@
 
         .user-info {
             text-align: right;
-            line-height: 1.35;
+            line-height: 1.4;
         }
 
         .user-name {
-            font-size: 10px;
+            font-size: 12px;
             font-weight: 700;
         }
 
         .user-role {
             color: var(--muted);
-            font-size: 9px;
+            font-size: 11px;
             font-weight: 500;
         }
 
@@ -250,77 +322,40 @@
             border-radius: 50%;
             background: var(--blue2);
             color: #fff;
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 700;
         }
 
-        /* ================= KONTEN ================= */
+        /* ================= CONTENT ================= */
         .content {
             flex: 1;
             width: 100%;
-            max-width: 1100px;
+            max-width: 1320px;
             margin: 0 auto;
             padding: 24px 28px 36px;
             display: flex;
             flex-direction: column;
-            gap: 18px;
+            gap: 16px;
         }
 
         .panel {
-            position: relative;
+            min-width: 0;
             border: 1px solid var(--border);
             border-radius: 14px;
             background: #fff;
-            box-shadow: 0 2px 6px rgba(25, 35, 70, 0.07);
+            box-shadow: 0 2px 6px rgba(25, 35, 70, 0.06);
         }
 
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            padding: 10px 15px;
-            border: 1px solid transparent;
-            border-radius: 8px;
-            font-family: inherit;
-            font-size: 11px;
-            font-weight: 700;
-            text-decoration: none;
-            white-space: nowrap;
-            cursor: pointer;
-        }
-
-        .btn svg {
-            width: 13px;
-            height: 13px;
-        }
-
-        .btn-primary {
-            background: var(--blue2);
-            color: #fff;
-        }
-
-        .btn-primary:hover {
-            background: #0847b5;
-        }
-
-        .btn-light {
-            border-color: var(--border);
-            background: #f8f9fc;
-            color: #334155;
-        }
-
-        .btn-light:hover {
-            background: #eef1f8;
-        }
-
-        /* ================= SAMBUTAN ================= */
         .welcome {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 20px;
-            padding: 22px 24px;
+        }
+
+        .welcome > div:first-child {
+            min-width: 0;
+            flex: 1 1 auto;
         }
 
         .tag-row {
@@ -328,68 +363,108 @@
             flex-wrap: wrap;
             align-items: center;
             gap: 8px;
-            margin-bottom: 12px;
+            margin-bottom: 8px;
         }
 
-        .tag-blue {
+        .period-badge {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 4px 10px;
-            border: 1px solid #cfe0ff;
+            gap: 7px;
+            padding: 5px 11px;
+            border: 1px solid #d7e4ff;
             border-radius: 99px;
-            background: #f1f6ff;
+            background: #f8fbff;
             color: var(--blue2);
             font-size: 10px;
             font-weight: 600;
         }
 
-        .tag-blue .dot {
+        .period-dot {
             width: 6px;
             height: 6px;
             border-radius: 50%;
             background: var(--blue2);
         }
 
-        .tag-gray {
-            padding: 4px 9px;
-            border: 1px solid #e5e7eb;
-            border-radius: 6px;
+        .unit-tag {
+            padding: 5px 10px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
             background: #f3f4f6;
             color: #475569;
-            font-size: 9px;
+            font-size: 10px;
             font-weight: 600;
         }
 
         .welcome h1 {
-            margin: 0 0 8px;
-            font-size: 24px;
+            margin: 0 0 6px;
+            font-size: 22px;
             font-weight: 800;
-            letter-spacing: -0.3px;
         }
 
         .welcome p {
-            max-width: 600px;
             margin: 0;
+            max-width: 680px;
             color: var(--muted);
-            font-size: 12px;
-            line-height: 1.7;
+            font-size: 11px;
+            line-height: 1.6;
         }
 
         .welcome-actions {
             display: flex;
-            gap: 10px;
+            align-items: center;
+            flex-wrap: nowrap;
+            flex-shrink: 0;
+            gap: 8px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            height: 34px;
+            padding: 0 15px;
+            border: 1px solid var(--blue2);
+            border-radius: 99px;
+            background: var(--blue2);
+            color: white;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn svg {
+            width: 14px;
+            height: 14px;
             flex-shrink: 0;
         }
 
+        .btn:hover {
+            background: var(--blue-hover);
+        }
+
+        .btn-outline {
+            border-color: var(--border);
+            background: white;
+            color: #334155;
+        }
+
+        .btn-outline:hover {
+            background: #f5f7fb;
+        }
+
         /* ================= FILTER ================= */
-        .filter-panel {
+        .filter-card {
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 14px;
-            padding: 12px 18px;
+            gap: 12px;
+            padding: 14px 18px;
         }
 
         .filter-form {
@@ -400,55 +475,51 @@
             margin: 0;
         }
 
-        .filter-title {
+        .filter-heading {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            color: #334155;
+            gap: 7px;
+            padding-right: 12px;
+            border-right: 1px solid var(--border);
             font-size: 11px;
             font-weight: 700;
+            color: #334155;
         }
 
-        .filter-title svg {
+        .filter-heading svg {
             width: 14px;
             height: 14px;
             color: var(--blue2);
         }
 
         .filter-label {
-            color: var(--muted);
-            font-size: 11px;
+            color: var(--soft);
+            font-size: 10px;
         }
 
-        /* Dropdown periode (disamakan dengan desain Figma) */
-        .select {
-            min-width: 150px;
-            height: 32px;
-            padding: 0 30px 0 12px;
+        .filter-select {
+            min-width: 175px;
+            height: 34px;
+            padding: 0 28px 0 12px;
             border: 1px solid var(--border);
             border-radius: 8px;
             outline: none;
-            background-color: #fff;
+            background-color: #fafbfe;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23606477' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
             background-position: right 10px center;
-            color: #334155;
+            color: #263445;
             font-family: inherit;
             font-size: 11px;
             font-weight: 500;
             appearance: none;
             -webkit-appearance: none;
-            -moz-appearance: none;
             cursor: pointer;
         }
 
-        .select:hover {
-            border-color: #cbd5e1;
-        }
-
-        .select:focus {
+        .filter-select:focus {
             border-color: var(--blue2);
-            box-shadow: 0 0 0 3px rgba(10, 86, 214, 0.12);
+            box-shadow: 0 0 0 3px rgba(10, 86, 214, 0.1);
         }
 
         .segmented {
@@ -460,12 +531,11 @@
         }
 
         .segmented a {
-            padding: 6px 12px;
+            padding: 5px 11px;
             border-radius: 6px;
             color: #4a4e63;
-            font-size: 11px;
-            font-weight: 500;
-            text-decoration: none;
+            font-size: 10px;
+            font-weight: 600;
             white-space: nowrap;
         }
 
@@ -480,112 +550,100 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 7px 12px;
+            padding: 6px 12px;
             border: 1px solid #e5e7eb;
             border-radius: 99px;
             background: #f8fafc;
             color: #475569;
             font-size: 10px;
+            font-weight: 500;
         }
 
-        .sync-pill .dot {
-            width: 7px;
-            height: 7px;
+        .sync-pill i {
+            width: 6px;
+            height: 6px;
             border-radius: 50%;
             background: var(--blue2);
+            display: inline-block;
         }
 
-        /* ================= RINGKASAN ================= */
-        .summary-grid {
+        /* ================= STAT CARDS ================= */
+        .stats-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 14px;
         }
 
-        .summary-card {
-            padding: 16px 18px 18px;
+        .stat-card {
+            padding: 16px 16px 15px;
             border: 1px solid var(--border);
-            border-radius: 12px;
-            background: #fff;
-            box-shadow: 0 2px 6px rgba(25, 35, 70, 0.07);
+            border-radius: 14px;
+            background: white;
+            box-shadow: 0 2px 6px rgba(25, 35, 70, 0.06);
         }
 
-        .summary-card.accepted {
-            border-color: #bcd3ff;
-        }
-
-        .summary-top {
+        .stat-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            margin-bottom: 10px;
         }
 
-        .summary-label {
-            color: #7b8196;
-            font-size: 9px;
-            font-weight: 700;
-            letter-spacing: 0.4px;
+        .stat-title {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 600;
         }
 
-        .summary-icon {
-            display: flex;
+        .stat-icon {
+            display: inline-flex;
             color: var(--blue2);
         }
 
-        .summary-icon svg {
+        .stat-icon svg {
             width: 15px;
             height: 15px;
         }
 
-        .summary-value {
-            margin-bottom: 8px;
-            font-size: 26px;
+        .stat-number {
+            margin-top: 14px;
+            font-size: 24px;
             font-weight: 800;
-            letter-spacing: -0.5px;
+            color: #263445;
         }
 
-        .summary-note {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            color: #64748b;
+        .stat-description {
+            margin-top: 6px;
+            color: var(--soft);
             font-size: 10px;
-            line-height: 1.5;
         }
 
-        .summary-note svg {
-            width: 11px;
-            height: 11px;
-            flex-shrink: 0;
-        }
-
-        .summary-note.warning {
+        .stat-card.alert .stat-description {
             display: inline-flex;
             padding: 3px 8px;
-            border-radius: 5px;
+            border-radius: 6px;
             background: #fde8e8;
-            color: #b42318;
+            color: var(--red);
             font-weight: 600;
         }
 
-        .summary-card.accepted .summary-label,
-        .summary-card.accepted .summary-value {
+        .stat-card.primary {
+            border-color: #c7dcff;
+            box-shadow: 0 3px 10px rgba(10, 86, 214, 0.12);
+        }
+
+        .stat-card.primary .stat-title,
+        .stat-card.primary .stat-number,
+        .stat-card.primary .stat-description {
             color: var(--blue2);
         }
 
-        .summary-card.accepted .summary-note {
-            color: var(--blue2);
-            font-weight: 600;
-        }
-
-        /* ================= GRID UTAMA ================= */
+        /* ================= DASHBOARD GRID ================= */
         .dashboard-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
+            grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+            gap: 20px;
             align-items: start;
-            gap: 18px;
         }
 
         .column {
@@ -595,11 +653,11 @@
             min-width: 0;
         }
 
-        .section-panel {
+        .panel-body {
             padding: 20px 22px 22px;
         }
 
-        .section-heading {
+        .panel-header {
             display: flex;
             align-items: flex-start;
             justify-content: space-between;
@@ -607,35 +665,57 @@
             margin-bottom: 16px;
         }
 
-        .section-title {
+        .panel-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .panel-left > svg {
+            width: 16px;
+            height: 16px;
+            margin-top: 1px;
+            flex-shrink: 0;
+            color: var(--blue2);
+        }
+
+        .panel-title {
             display: flex;
             align-items: center;
             gap: 8px;
             margin: 0;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 700;
         }
 
-        .section-title svg {
+        .panel-title svg {
             width: 15px;
             height: 15px;
             color: var(--blue2);
         }
 
-        .section-subtitle {
-            margin: 5px 0 0;
-            color: var(--muted);
+        .panel-subtitle {
+            margin-top: 4px;
+            color: var(--soft);
             font-size: 10px;
+            line-height: 1.5;
         }
 
-        .count-badge {
-            padding: 4px 9px;
-            border: 1px solid #dbeafe;
-            border-radius: 6px;
-            background: #eff6ff;
+        .panel-count {
+            padding: 6px 11px;
+            border-radius: 8px;
+            background: #eaf1ff;
             color: var(--blue2);
-            font-size: 9px;
+            font-size: 10px;
             font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .panel-link {
+            color: var(--blue2);
+            font-size: 10px;
+            font-weight: 600;
             white-space: nowrap;
         }
 
@@ -645,25 +725,26 @@
             gap: 12px;
         }
 
-        /* Kartu bagian / seksi */
+        /* Kartu Bagian / Seksi */
         .division-card {
-            padding: 14px 16px;
-            border: 1px solid var(--border);
+            padding: 14px 15px;
+            border: 1px solid #edf0f5;
             border-radius: 12px;
             background: #fcfdff;
+            box-shadow: 0 1px 3px rgba(25, 35, 70, 0.04);
         }
 
         .division-top {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: space-between;
             gap: 12px;
         }
 
         .division-info {
             display: flex;
-            align-items: center;
-            gap: 11px;
+            align-items: flex-start;
+            gap: 10px;
             min-width: 0;
         }
 
@@ -671,73 +752,66 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 32px;
-            height: 32px;
+            width: 30px;
+            height: 30px;
             flex-shrink: 0;
-            border-radius: 9px;
+            border-radius: 8px;
             background: #eaf1ff;
             color: var(--blue2);
         }
 
         .icon-box svg {
-            width: 15px;
-            height: 15px;
+            width: 14px;
+            height: 14px;
         }
 
         .division-name {
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 700;
         }
 
         .division-description {
             margin-top: 3px;
-            color: var(--muted);
+            color: var(--soft);
             font-size: 10px;
         }
 
         .division-total {
             text-align: right;
             white-space: nowrap;
-            color: #64748b;
+            color: var(--muted);
             font-size: 10px;
         }
 
         .division-total strong {
-            margin-right: 3px;
             color: var(--blue2);
-            font-size: 17px;
+            font-size: 13px;
             font-weight: 800;
         }
 
-        .pill {
-            display: inline-block;
-            padding: 2px 8px;
-            margin-top: 4px;
-            border: 1px solid #dbeafe;
-            border-radius: 5px;
-            background: #eff6ff;
+        .division-share {
+            margin-top: 2px;
             color: var(--blue2);
             font-size: 9px;
             font-weight: 600;
         }
 
-        .progress-track {
-            width: 100%;
+        .progress {
             height: 6px;
-            margin: 14px 0 10px;
+            margin: 12px 0 9px;
             overflow: hidden;
             border-radius: 20px;
-            background: #e5e7eb;
+            background: #eef1f6;
         }
 
-        .progress-bar {
+        .progress-fill {
             height: 100%;
             border-radius: 20px;
             background: var(--blue2);
         }
 
-        .progress-bar.gray {
-            background: #64748b;
+        .progress-fill.gray {
+            background: #94a3b8;
         }
 
         .division-footer {
@@ -745,218 +819,344 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            color: var(--muted);
+            color: var(--soft);
             font-size: 10px;
         }
 
         .division-footer strong {
-            margin-left: 6px;
             color: var(--text);
         }
 
-        /* Kartu tahapan / jenjang */
-        .education-card {
-            padding: 14px 16px;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            background: #fafbfc;
+        /* Banner What-If Decision Support */
+        .whatif-card {
+            padding: 20px 22px;
+            border-radius: 14px;
+            background: linear-gradient(125deg, #0b3d9e 0%, #0a56d6 65%, #1968eb 100%);
+            color: #fff;
+            box-shadow: 0 6px 18px rgba(10, 86, 214, 0.22);
         }
 
-        .education-top,
-        .education-bottom {
+        .whatif-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.16);
+            color: #fff;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            margin-bottom: 10px;
+        }
+
+        .whatif-badge i {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #7dd3fc;
+        }
+
+        .whatif-body {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            gap: 16px;
         }
 
-        .education-name {
-            font-size: 11px;
-            font-weight: 700;
+        .whatif-title {
+            margin: 0 0 6px;
+            font-size: 16px;
+            font-weight: 800;
+            line-height: 1.3;
         }
 
-        .education-total {
+        .whatif-desc {
+            margin: 0;
+            max-width: 420px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .btn-whatif {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 36px;
+            padding: 0 15px;
+            border-radius: 10px;
+            background: #fff;
             color: var(--blue2);
             font-size: 11px;
             font-weight: 700;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
-        .education-bottom {
-            color: var(--muted);
-            font-size: 10px;
+        .btn-whatif:hover {
+            background: #eff6ff;
         }
 
-        .education-card .progress-track {
-            margin: 10px 0;
+        /* Komposisi Jenjang */
+        .education-item {
+            margin-bottom: 14px;
         }
 
-        /* Jadwal wawancara */
+        .education-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .education-heading {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 7px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .education-heading strong {
+            color: var(--blue2);
+        }
+
+        .education-item .progress {
+            margin: 0;
+        }
+
+        .education-detail {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 6px;
+            color: #94a3b8;
+            font-size: 9px;
+        }
+
+        /* Antrean Wawancara Prioritas */
+        .queue-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
         .queue-item {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 11px 12px;
-            border: 1px solid var(--border);
+            gap: 11px;
+            padding: 10px 12px;
+            border: 1px solid #edf0f5;
             border-radius: 11px;
-        }
-
-        .queue-person {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 0;
+            box-shadow: 0 1px 3px rgba(25, 35, 70, 0.04);
         }
 
         .queue-avatar {
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 32px;
-            height: 32px;
             flex-shrink: 0;
-            border-radius: 9px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
             background: #eaf1ff;
             color: var(--blue2);
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 700;
+        }
+
+        .queue-info {
+            flex: 1;
+            min-width: 0;
         }
 
         .queue-name {
-            overflow: hidden;
-            color: #334155;
             font-size: 11px;
             font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
             text-overflow: ellipsis;
-            white-space: nowrap;
         }
 
-        .queue-detail {
+        .queue-name span {
+            color: var(--soft);
+            font-weight: 500;
+            margin-left: 4px;
+        }
+
+        .queue-description {
             margin-top: 3px;
-            color: var(--muted);
-            font-size: 10px;
+            color: #94a3b8;
+            font-size: 9px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        .queue-status {
-            padding: 5px 8px;
-            border-radius: 6px;
-            background: #fff7ed;
-            color: var(--orange);
-            font-size: 9px;
-            font-weight: 700;
+        .queue-link {
+            padding: 6px 11px;
+            border-radius: 99px;
+            background: #f1f5fb;
+            color: var(--blue2);
+            font-size: 10px;
+            font-weight: 600;
             white-space: nowrap;
+        }
+
+        .queue-link:hover {
+            background: #e3ecfb;
+        }
+
+        .queue-link.ghost {
+            background: #f8fafc;
+            color: #475569;
+            border: 1px solid var(--border);
         }
 
         .empty-state {
             padding: 24px 12px;
-            border: 1px dashed #dce2ea;
-            border-radius: 11px;
-            background: #fcfdff;
-            color: #94a3b8;
+            color: #8992a5;
             font-size: 11px;
-            line-height: 1.7;
-            text-align: center;
-        }
-
-        .empty-state svg {
-            width: 24px;
-            height: 24px;
-            margin-bottom: 8px;
-        }
-
-        .empty-state p {
-            margin: 0;
-        }
-
-        .footer-note {
-            margin: 4px 0 0;
-            color: #94a3b8;
-            font-size: 10px;
             text-align: center;
         }
 
         /* ================= LAYAR SEDANG ================= */
-        @media (max-width: 1150px) {
-            .summary-grid {
+        @media (max-width: 1250px) {
+            .stats-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
+        }
 
+        @media (max-width: 1100px) {
+            :root {
+                --sidebar-w: 232px;
+            }
+
+            .content {
+                padding: 22px 20px 36px;
+            }
+        }
+
+        @media (max-width: 1000px) {
             .dashboard-grid {
                 grid-template-columns: 1fr;
             }
         }
 
-        /* ================= HP / TABLET ================= */
+        /* ================= TABLET & HP: SIDEBAR JADI MENU GESER ================= */
         @media (max-width: 900px) {
             .app {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
             }
 
             .sidebar {
-                position: relative;
-                height: auto;
-                padding: 14px 12px;
+                position: fixed;
+                top: 0;
+                left: 0;
+                z-index: 100;
+                width: min(290px, 85vw);
+                height: 100vh;
+                height: 100dvh;
+                overflow-x: hidden;
+                overflow-y: auto;
+                transform: translateX(-100%);
+                visibility: hidden;
+                transition: transform 0.25s ease, visibility 0s linear 0.25s;
             }
 
-            .brand {
-                margin-bottom: 14px;
+            body.menu-open .sidebar {
+                transform: none;
+                visibility: visible;
+                box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+                transition-delay: 0s;
             }
 
-            .nav,
-            .nav-bottom {
-                flex-direction: row;
-                flex-wrap: wrap;
+            .scrim {
+                display: block;
+                position: fixed;
+                inset: 0;
+                z-index: 90;
+                background: rgba(15, 23, 42, 0.5);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.25s ease, visibility 0s linear 0.25s;
             }
 
-            .nav-bottom {
-                margin-top: 10px;
+            body.menu-open .scrim {
+                opacity: 1;
+                visibility: visible;
+                transition-delay: 0s;
             }
 
-            .nav-bottom .nav-link {
-                width: auto;
+            .menu-btn {
+                display: inline-flex;
             }
 
             .topbar {
-                padding: 12px 16px;
+                position: sticky;
+                top: 0;
+                z-index: 50;
+                min-height: 60px;
+                padding: 10px 16px;
+            }
+
+            .topbar-title {
+                font-size: 14px;
+            }
+
+            .topbar-sub {
+                font-size: 8px;
             }
 
             .content {
-                padding: 16px;
+                padding: 18px 16px 32px;
             }
 
             .welcome {
                 align-items: flex-start;
                 flex-direction: column;
             }
-        }
-
-        @media (max-width: 520px) {
-            .topbar-title {
-                font-size: 13px;
-            }
-
-            .user-info {
-                display: none;
-            }
-
-            .welcome h1 {
-                font-size: 20px;
-            }
 
             .welcome-actions {
                 flex-wrap: wrap;
             }
+        }
 
-            .summary-grid {
+        /* ================= HP ================= */
+        @media (max-width: 640px) {
+            .user-info {
+                display: none;
+            }
+
+            .topbar-right {
                 gap: 10px;
             }
 
-            .summary-value {
-                font-size: 22px;
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
-            .section-panel {
+            .welcome h1 {
+                font-size: 19px;
+            }
+
+            .panel-body {
                 padding: 16px;
+            }
+
+            .filter-select {
+                min-width: 0;
+                width: 100%;
+            }
+
+            .whatif-body {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .sidebar,
+            .scrim {
+                transition: none;
             }
         }
     </style>
@@ -965,32 +1165,34 @@
 <body>
 @php
     $icons = [
-        'grid' => '<rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect>',
-        'users' => '<circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20v-1a6.5 6.5 0 0 1 13 0v1"></path><path d="M16 5.5a3 3 0 0 1 0 5.5M18.5 20v-1a5 5 0 0 0-3-4.6"></path>',
-        'doc' => '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h6"></path>',
-        'badge' => '<circle cx="12" cy="9" r="5"></circle><path d="m8.5 13.5-1.5 7.5 5-3 5 3-1.5-7.5"></path>',
-        'history' => '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5M12 7v5l3 2"></path>',
-        'help' => '<circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7"></path><circle cx="12" cy="17" r=".5"></circle>',
-        'logout' => '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5M21 12H9"></path>',
-        'bell' => '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>',
-        'filter' => '<path d="M3 5h18M6 12h12M10 19h4"></path>',
-        'chart' => '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"></path>',
-        'building' => '<rect x="5" y="3" width="14" height="18" rx="1.5"></rect><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"></path>',
-        'cap' => '<path d="M22 9 12 4 2 9l10 5 10-5z"></path><path d="M6 11.5V16c0 1.2 2.7 3 6 3s6-1.8 6-3v-4.5"></path><path d="M22 9v6"></path>',
-        'calendar' => '<rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path>',
-        'checksq' => '<rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="m8 12 3 3 5-6"></path>',
-        'chat' => '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"></path>',
+        'grid'      => '<rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect>',
+        'users'     => '<circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20v-1a6.5 6.5 0 0 1 13 0v1"></path><path d="M16 5.5a3 3 0 0 1 0 5.5M18.5 20v-1a5 5 0 0 0-3-4.6"></path>',
+        'doc'       => '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h6"></path>',
+        'badge'     => '<circle cx="12" cy="9" r="5"></circle><path d="m8.5 13.5-1.5 7.5 5-3 5 3-1.5-7.5"></path>',
+        'history'   => '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5M12 7v5l3 2"></path>',
+        'help'      => '<circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7"></path><circle cx="12" cy="17" r=".5"></circle>',
+        'logout'    => '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5M21 12H9"></path>',
+        'bell'      => '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>',
+        'menu'      => '<path d="M4 7h16M4 12h16M4 17h16"></path>',
+        'sliders'   => '<path d="M4 6h8M20 6h-2M4 12h2M14 12h6M4 18h10M20 18h-2"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="16" cy="18" r="2"></circle>',
+        'download'  => '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path>',
+        'chat'      => '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"></path>',
+        'folder'    => '<path d="M3 8V6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v2"></path><path d="M3 10h19l-2 8a2 2 0 0 1-2 1.5H5a2 2 0 0 1-2-2z"></path>',
         'usercheck' => '<circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20v-1a6.5 6.5 0 0 1 13 0v1"></path><path d="m16 11 2 2 4-4"></path>',
-        'xcircle' => '<circle cx="12" cy="12" r="9"></circle><path d="m9 9 6 6M15 9l-6 6"></path>',
-        'okcircle' => '<circle cx="12" cy="12" r="9"></circle><path d="m8.5 12 2.5 2.5 4.5-5"></path>',
-        'download' => '<path d="M12 4v12M7 11l5 5 5-5M4 20h16"></path>',
-        'inbox' => '<path d="M4 13h4l1.5 3h5L16 13h4"></path><path d="M4 13 6 5h12l2 8v6H4z"></path>',
+        'xcircle'   => '<circle cx="12" cy="12" r="9"></circle><path d="m9 9 6 6M15 9l-6 6"></path>',
+        'bars'      => '<path d="M5 20V10M12 20V4M19 20v-7" stroke-width="3"></path>',
+        'building'  => '<rect x="5" y="3" width="14" height="18" rx="1.5"></rect><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"></path>',
+        'cap'       => '<path d="m2 9 10-5 10 5-10 5z"></path><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M22 9v6"></path>',
     ];
 
-    $svg = fn (string $name) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ($icons[$name] ?? '') . '</svg>';
+    $svg = fn (string $name) =>
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        . ($icons[$name] ?? '') . '</svg>';
 
-    // Inisial avatar: 2 huruf (mis. "Tata Usaha" -> TU)
-    $inisial = collect(preg_split('/\s+/', trim($admin->nama ?? 'Admin')))
+    $sapaan = $sapaan ?? 'Pagi';
+    $namaAdmin = $admin->nama ?? 'Admin UPT TIKP';
+
+    $inisial = collect(preg_split('/\s+/', trim($namaAdmin)))
         ->filter()->take(2)
         ->map(fn ($kata) => mb_strtoupper(mb_substr($kata, 0, 1)))
         ->implode('');
@@ -999,22 +1201,33 @@
     $jumlahSmk = (int) ($komposisiJenjang['SMK'] ?? 0);
     $jumlahSemua = $jumlahMahasiswa + $jumlahSmk;
 
-    // Tautan segmented "Jenjang" (periode tetap terbawa)
+    $totalPengajuan = (int) ($totalPengajuan ?? 0);
+    $antreanWawancara = (int) ($antreanWawancara ?? 0);
+    $pesertaDiterima = (int) ($pesertaDiterima ?? 0);
+    $pesertaDitolak = (int) ($pesertaDitolak ?? 0);
+    $persentaseDiterima = $persentaseDiterima ?? 0;
+
     $linkJenjang = fn (string $nilai) => route('admin-upt.dashboard', array_filter([
         'periode' => $periodeId ?? null,
         'jenjang' => $nilai,
     ]));
 
-    // Jumlah per jenjang hanya ditampilkan jika filter "Semua" (agar angkanya tidak menyesatkan)
+    $linkExport = route('admin-upt.dashboard.export', array_filter([
+        'periode' => $periodeId ?? null,
+        'jenjang' => $jenjang ?? null,
+    ]));
+
     $tampilJumlah = ($jenjang ?? 'SEMUA') === 'SEMUA';
+    $koleksiBidang = collect($distribusiBidang ?? []);
+    $totalDistribusi = $koleksiBidang->sum('total_pendaftar');
+    $koleksiAntrean = collect($jadwalTerdekat ?? []);
 @endphp
 
 <div class="app">
 
     {{-- ============ SIDEBAR ============ --}}
-    <aside class="sidebar">
+    <aside class="sidebar" id="sidebar">
         <div class="brand">
-            {{-- Logo: public/images/logo.png --}}
             <img class="brand-logo"
                  src="{{ asset('images/logo.png') }}"
                  alt="Logo Dinas Pendidikan Jawa Timur"
@@ -1033,14 +1246,13 @@
                 {!! $svg('users') !!} Seleksi Wawancara
             </a>
             <a href="{{ route('admin-upt.surat-penerimaan') }}" class="nav-link">
-                {!! $svg('doc') !!} Surat Penerimaan
+                {!! $svg('doc') !!} Hasil &amp; Surat
             </a>
             <a href="{{ route('admin-upt.sertifikat') }}" class="nav-link">
                 {!! $svg('badge') !!} Penerbitan Sertifikat
             </a>
             <a href="{{ route('admin-upt.riwayat') }}" class="nav-link">
-                {!! $svg('history') !!}
-                Riwayat
+                {!! $svg('history') !!} Riwayat
             </a>
         </nav>
 
@@ -1053,13 +1265,22 @@
         </div>
     </aside>
 
-    {{-- ============ KONTEN ============ --}}
+    <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+    {{-- ============ MAIN ============ --}}
     <div class="main">
 
+        {{-- TOPBAR --}}
         <header class="topbar">
-            <div>
-                <h2 class="topbar-title">Portal Magang Dinas Pendidikan</h2>
-                <p class="topbar-sub">PROVINSI JAWA TIMUR</p>
+            <div class="topbar-left">
+                <button type="button" class="menu-btn" id="menu-btn"
+                        aria-label="Buka menu" aria-controls="sidebar" aria-expanded="false">
+                    {!! $svg('menu') !!}
+                </button>
+                <div>
+                    <h2 class="topbar-title">Portal Magang Dinas Pendidikan</h2>
+                    <p class="topbar-sub">PROVINSI JAWA TIMUR</p>
+                </div>
             </div>
 
             <div class="topbar-right">
@@ -1067,70 +1288,72 @@
 
                 <div class="user">
                     <div class="user-info">
-                        <div class="user-name">{{ $admin->nama ?? 'Admin UPT TIKP' }}</div>
+                        <div class="user-name">{{ $namaAdmin }}</div>
                         <div class="user-role">{{ $admin->unit_kerja ?? 'UPT TIKP' }}</div>
                     </div>
-                    <div class="avatar">{{ $inisial ?: 'A' }}</div>
+                    <div class="avatar">{{ $inisial ?: 'TU' }}</div>
                 </div>
             </div>
         </header>
 
+        {{-- KONTEN --}}
         <main class="content">
 
-            {{-- ========== SAMBUTAN ========== --}}
-            <section class="panel welcome">
+            {{-- WELCOME --}}
+            <section class="welcome">
                 <div>
                     <div class="tag-row">
-                        <span class="tag-blue">
-                            <span class="dot"></span>
+                        <span class="period-badge">
+                            <span class="period-dot"></span>
                             Admin UPT TIKP
-                            @if ($periodeAktif)
-                                • Periode {{ $periodeAktif->nama_periode }}
+                            @if (!empty($periodeAktif))
+                                &bull; Periode {{ $periodeAktif->nama_periode }}
                             @endif
                         </span>
-                        <span class="tag-gray">UPT TIKP</span>
+                        <span class="unit-tag">UPT TIKP</span>
                     </div>
 
-                    <h1>Selamat {{ $sapaan }}, {{ $admin->nama ?? 'Admin' }}!</h1>
+                    <h1>Selamat {{ $sapaan }}!</h1>
 
                     <p>
-                        Selamat datang di dashboard operasional magang UPT TIKP.
-                        Pantau pengajuan peserta, proses wawancara, hasil seleksi,
-                        dan distribusi penempatan peserta magang.
+                        Dashboard operasional magang UPT TIKP: evaluasi berkas delegasi pusat,
+                        seleksi wawancara mandiri, dan analitik kuota.
                     </p>
                 </div>
 
                 <div class="welcome-actions">
-                    <a href="#distribusi" class="btn btn-light">Lihat Distribusi</a>
-                    <a href="#antrean" class="btn btn-primary">
-                        {!! $svg('chat') !!} Antrean Wawancara ({{ $antreanWawancara }})
+                    <a href="{{ $linkExport }}" class="btn btn-outline">
+                        {!! $svg('download') !!} Ekspor Rekap UPT
+                    </a>
+                    <a href="{{ route('admin-upt.wawancara') }}" class="btn">
+                        {!! $svg('chat') !!} Jadwalkan Wawancara ({{ $antreanWawancara }})
                     </a>
                 </div>
             </section>
 
-            {{-- ========== FILTER ========== --}}
-            <section class="panel filter-panel">
+            {{-- FILTER --}}
+            <section class="panel filter-card">
                 <form action="{{ route('admin-upt.dashboard') }}" method="GET" class="filter-form">
                     <input type="hidden" name="jenjang" value="{{ $jenjang ?? 'SEMUA' }}">
 
-                    <span class="filter-title">{!! $svg('filter') !!} Filter Dashboard</span>
+                    <span class="filter-heading">
+                        {!! $svg('sliders') !!} Filter UPT TIKP
+                    </span>
 
                     <label for="periode" class="filter-label">Periode:</label>
 
-                    <select name="periode" id="periode" class="select" onchange="this.form.submit()">
-                        @forelse ($daftarPeriode as $periode)
+                    <select name="periode" id="periode" class="filter-select" onchange="this.form.submit()">
+                        @forelse ($daftarPeriode ?? [] as $periode)
                             <option
                                 value="{{ $periode->id_periode }}"
-                                {{ (int) $periodeId === (int) $periode->id_periode ? 'selected' : '' }}
+                                @selected((int) ($periodeId ?? 0) === (int) $periode->id_periode)
                             >
-                                {{ $periode->nama_periode }} ({{ mb_strtolower($periode->status_tampilan) }})
+                                {{ $periode->nama_periode }} ({{ mb_strtolower($periode->status_tampilan ?? 'aktif') }})
                             </option>
                         @empty
                             <option value="">Belum ada periode</option>
                         @endforelse
                     </select>
-
-                    <noscript><button type="submit" class="btn btn-primary">Terapkan</button></noscript>
 
                     <span class="filter-label">Jenjang:</span>
 
@@ -1150,80 +1373,76 @@
                     </span>
                 </form>
 
-                <span class="sync-pill"><span class="dot"></span> Data Dashboard</span>
+                <span class="sync-pill">
+                    <i></i> Sinkronisasi Real-Time Pusat Aktif
+                </span>
             </section>
 
-            {{-- ========== RINGKASAN ========== --}}
-            <section class="summary-grid">
-
-                <article class="summary-card">
-                    <div class="summary-top">
-                        <span class="summary-label">TOTAL PENGAJUAN UPT</span>
-                        <span class="summary-icon">{!! $svg('checksq') !!}</span>
+            {{-- STATISTIK --}}
+            <section class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-title">BERKAS MASUK PUSAT</span>
+                        <span class="stat-icon">{!! $svg('folder') !!}</span>
                     </div>
-                    <div class="summary-value">{{ number_format($totalPengajuan, 0, ',', '.') }}</div>
-                    <div class="summary-note">
-                        {!! $svg('okcircle') !!} Seluruh pengajuan pada filter terpilih
-                    </div>
+                    <div class="stat-number">{{ number_format($totalPengajuan, 0, ',', '.') }}</div>
+                    <div class="stat-description">Lolos verifikasi Admin Pusat</div>
                 </article>
 
-                <article class="summary-card">
-                    <div class="summary-top">
-                        <span class="summary-label">ANTREAN WAWANCARA</span>
-                        <span class="summary-icon" style="color:var(--orange);">{!! $svg('chat') !!}</span>
+                <article class="stat-card alert">
+                    <div class="stat-top">
+                        <span class="stat-title">ANTREAN WAWANCARA</span>
+                        <span class="stat-icon">{!! $svg('chat') !!}</span>
                     </div>
-                    <div class="summary-value">{{ number_format($antreanWawancara, 0, ',', '.') }}</div>
-                    <div class="summary-note warning">Menunggu penjadwalan wawancara</div>
+                    <div class="stat-number">{{ number_format($antreanWawancara, 0, ',', '.') }}</div>
+                    <div class="stat-description">Menunggu wawancara tatap muka</div>
                 </article>
 
-                <article class="summary-card accepted">
-                    <div class="summary-top">
-                        <span class="summary-label">PESERTA DITERIMA</span>
-                        <span class="summary-icon">{!! $svg('usercheck') !!}</span>
+                <article class="stat-card primary">
+                    <div class="stat-top">
+                        <span class="stat-title">PESERTA DITERIMA</span>
+                        <span class="stat-icon">{!! $svg('usercheck') !!}</span>
                     </div>
-                    <div class="summary-value">{{ number_format($pesertaDiterima, 0, ',', '.') }}</div>
-                    <div class="summary-note">{{ $persentaseDiterima }}% dari pengajuan yang sudah diputuskan</div>
+                    <div class="stat-number">{{ number_format($pesertaDiterima, 0, ',', '.') }}</div>
+                    <div class="stat-description">{{ $persentaseDiterima }}% dari kuota periode</div>
                 </article>
 
-                <article class="summary-card">
-                    <div class="summary-top">
-                        <span class="summary-label">DITOLAK / GUGUR</span>
-                        <span class="summary-icon" style="color:#94a3b8;">{!! $svg('xcircle') !!}</span>
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-title">DITOLAK / GUGUR</span>
+                        <span class="stat-icon">{!! $svg('xcircle') !!}</span>
                     </div>
-                    <div class="summary-value">{{ number_format($pesertaDitolak, 0, ',', '.') }}</div>
-                    <div class="summary-note">Pengajuan dengan status ditolak</div>
+                    <div class="stat-number">{{ number_format($pesertaDitolak, 0, ',', '.') }}</div>
+                    <div class="stat-description">Tidak diterima</div>
                 </article>
-
             </section>
 
-            {{-- ========== GRID UTAMA ========== --}}
-            <div class="dashboard-grid">
+            {{-- GRID UTAMA --}}
+            <section class="dashboard-grid">
 
-                {{-- ---------- KOLOM KIRI ---------- --}}
+                {{-- KOLOM KIRI --}}
                 <div class="column">
-
-                    {{-- Distribusi per bagian / seksi --}}
-                    <section class="panel section-panel" id="distribusi">
-                        <div class="section-heading">
-                            <div>
-                                <h2 class="section-title">{!! $svg('chart') !!} Pendaftar per Bagian dan Seksi UPT TIKP</h2>
-                                <p class="section-subtitle">Sebaran peminat magang berdasarkan sub-unit penempatan UPT TIKP</p>
+                    <div class="panel panel-body" id="distribusi">
+                        <div class="panel-header">
+                            <div class="panel-left">
+                                {!! $svg('bars') !!}
+                                <div>
+                                    <h2 class="panel-title">Pendaftar per Bagian dan Seksi UPT TIKP</h2>
+                                    <div class="panel-subtitle">
+                                        Sebaran peminat magang pada bagian dan seksi UPT TIKP
+                                    </div>
+                                </div>
                             </div>
-                            <span class="count-badge">{{ $totalPengajuan }} Pendaftar</span>
+                            <span class="panel-count">{{ $totalPengajuan }} Pendaftar</span>
                         </div>
 
-                        @php
-                            $totalDistribusi = $distribusiBidang->sum('total_pendaftar');
-                        @endphp
-
                         <div class="list">
-                            @forelse ($distribusiBidang as $bidang)
+                            @forelse ($koleksiBidang as $bidang)
                                 @php
+                                    $jumlahPendaftar = (int) ($bidang->total_pendaftar ?? 0);
                                     $persentaseBidang = $totalDistribusi > 0
-                                        ? round(($bidang->total_pendaftar / $totalDistribusi) * 100, 1)
+                                        ? round(($jumlahPendaftar / $totalDistribusi) * 100, 1)
                                         : 0;
-
-                                    // Opsional: tampil jika data kuota tersedia pada hasil query
                                     $kuota = $bidang->kuota ?? null;
                                     $terisi = (int) ($bidang->terisi ?? $bidang->total_diterima ?? 0);
                                 @endphp
@@ -1233,7 +1452,7 @@
                                         <div class="division-info">
                                             <div class="icon-box">{!! $svg('building') !!}</div>
                                             <div>
-                                                <div class="division-name">{{ $bidang->nama_sub_unit }}</div>
+                                                <div class="division-name">{{ $bidang->nama_sub_unit ?? 'Sub-Unit' }}</div>
                                                 <div class="division-description">
                                                     {{ $bidang->deskripsi ?? 'Sub-unit penempatan UPT TIKP' }}
                                                 </div>
@@ -1241,203 +1460,230 @@
                                         </div>
 
                                         <div class="division-total">
-                                            <strong>{{ $bidang->total_pendaftar }}</strong> Pendaftar
-                                            <br>
-                                            <span class="pill">{{ str_replace('.', ',', (string) $persentaseBidang) }}% dari total</span>
+                                            <strong>{{ $jumlahPendaftar }}</strong> Pendaftar
+                                            <div class="division-share">
+                                                {{ str_replace('.', ',', (string) $persentaseBidang) }}% dari total
+                                            </div>
                                         </div>
                                     </div>
 
-                                    <div class="progress-track">
-                                        <div class="progress-bar" style="width: {{ $persentaseBidang }}%"></div>
+                                    <div class="progress">
+                                        <div class="progress-fill" style="width: {{ $persentaseBidang }}%"></div>
                                     </div>
 
                                     <div class="division-footer">
-                                        @if (! is_null($kuota))
+                                        @if (!is_null($kuota))
                                             <span>Kuota: <strong>{{ $kuota }} Kursi</strong></span>
-                                            <span class="pill" style="margin-top:0;">
-                                                {{ $terisi }} terisi • sisa {{ max(0, $kuota - $terisi) }}
+                                            <span>
+                                                <strong>{{ $terisi }} terisi</strong> &bull; sisa {{ max(0, (int) $kuota - $terisi) }}
                                             </span>
                                         @else
                                             <span>Jumlah pengajuan</span>
-                                            <span>{{ $bidang->total_pendaftar }} pengajuan</span>
+                                            <span>{{ $jumlahPendaftar }} pengajuan</span>
                                         @endif
                                     </div>
                                 </div>
                             @empty
                                 <div class="empty-state">
-                                    {!! $svg('inbox') !!}
-                                    <p>Belum ada data distribusi penempatan.</p>
-                                    <p>Data akan muncul setelah pengajuan memiliki sub-unit penempatan.</p>
+                                    Belum ada data distribusi penempatan.
                                 </div>
                             @endforelse
                         </div>
-                    </section>
+                    </div>
 
-                    {{-- Ringkasan tahapan --}}
-                    <section class="panel section-panel">
-                        <div class="section-heading">
+                    <div class="whatif-card">
+                        <div class="whatif-badge">
+                            <i></i> WHAT-IF DECISION SUPPORT
+                        </div>
+                        <div class="whatif-body">
                             <div>
-                                <h2 class="section-title">{!! $svg('doc') !!} Ringkasan Tahapan Pengajuan</h2>
-                                <p class="section-subtitle">Jumlah pengajuan berdasarkan status proses</p>
+                                <h2 class="whatif-title">
+                                    Simulasi Penerimaan Magang (What-If Analysis)
+                                </h2>
+                                <p class="whatif-desc">
+                                    Uji coba skenario kuota dan jumlah pendaftar UPT TIKP.
+                                    Hanya simulasi, tidak mengubah data.
+                                </p>
                             </div>
+                            <a href="{{ route('admin-upt.simulasi') }}" class="btn-whatif">
+                                Simulasikan sekarang &rarr;
+                            </a>
                         </div>
-
-                        @php
-                            $tahapanPengajuan = [
-                                ['nama' => 'Diajukan',      'jumlah' => $pengajuanMenunggu, 'warna' => '#64748b'],
-                                ['nama' => 'Terverifikasi', 'jumlah' => $antreanWawancara,  'warna' => '#ea580c'],
-                                ['nama' => 'Wawancara',     'jumlah' => $jadwalWawancara,   'warna' => '#0a56d6'],
-                                ['nama' => 'Diterima',      'jumlah' => $pesertaDiterima,   'warna' => '#16a34a'],
-                                ['nama' => 'Ditolak',       'jumlah' => $pesertaDitolak,    'warna' => '#dc2626'],
-                            ];
-                        @endphp
-
-                        <div class="list">
-                            @foreach ($tahapanPengajuan as $tahap)
-                                @php
-                                    $persentaseTahap = $totalPengajuan > 0
-                                        ? round(($tahap['jumlah'] / $totalPengajuan) * 100)
-                                        : 0;
-                                @endphp
-
-                                <div class="education-card">
-                                    <div class="education-top">
-                                        <span class="education-name">{{ $tahap['nama'] }}</span>
-                                        <span class="education-total" style="color:{{ $tahap['warna'] }};">
-                                            {{ $tahap['jumlah'] }} pengajuan
-                                        </span>
-                                    </div>
-
-                                    <div class="progress-track">
-                                        <div class="progress-bar"
-                                             style="width:{{ $persentaseTahap }}%;background:{{ $tahap['warna'] }};"></div>
-                                    </div>
-
-                                    <div class="education-bottom">
-                                        <span>Persentase dari seluruh pengajuan</span>
-                                        <span>{{ $persentaseTahap }}%</span>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                    </section>
+                    </div>
                 </div>
 
-                {{-- ---------- KOLOM KANAN ---------- --}}
+                {{-- KOLOM KANAN --}}
                 <div class="column">
-
-                    {{-- Komposisi jenjang --}}
-                    <section class="panel section-panel">
-                        <div class="section-heading">
+                    <div class="panel panel-body">
+                        <div class="panel-header">
                             <div>
-                                <h2 class="section-title">{!! $svg('cap') !!} Komposisi Jenjang Pendidikan</h2>
-                                <p class="section-subtitle">Asal jenjang pendidikan peserta UPT TIKP</p>
+                                <h2 class="panel-title">
+                                    {!! $svg('cap') !!} Komposisi Jenjang Pendidikan
+                                </h2>
+                                <div class="panel-subtitle">Asal peserta UPT TIKP</div>
                             </div>
-                            <span class="count-badge">{{ $jumlahSemua }} Peserta</span>
+                            <span class="panel-link" style="font-weight:700;">{{ $jumlahSemua }} Peserta</span>
                         </div>
 
                         @php
                             $persenMahasiswa = $jumlahSemua > 0 ? round(($jumlahMahasiswa / $jumlahSemua) * 100) : 0;
                             $persenSmk = $jumlahSemua > 0 ? round(($jumlahSmk / $jumlahSemua) * 100) : 0;
-
-                            // Opsional: rincian per jenjang jika controller mengirim $komposisiDetail
                             $detailMhs = $komposisiDetail['MAHASISWA'] ?? null;
                             $detailSmk = $komposisiDetail['SMK'] ?? null;
                         @endphp
 
-                        <div class="list">
-                            <div class="education-card">
-                                <div class="education-top">
-                                    <span class="education-name">Perguruan Tinggi (D3/D4/S1)</span>
-                                    <span class="education-total">{{ $jumlahMahasiswa }} peserta ({{ $persenMahasiswa }}%)</span>
-                                </div>
-
-                                <div class="progress-track">
-                                    <div class="progress-bar" style="width:{{ $persenMahasiswa }}%;"></div>
-                                </div>
-
-                                <div class="education-bottom">
-                                    @if ($detailMhs)
-                                        <span>Diterima: {{ $detailMhs['diterima'] ?? 0 }}</span>
-                                        <span>Sedang seleksi: {{ $detailMhs['seleksi'] ?? 0 }}</span>
-                                    @else
-                                        <span>Mahasiswa S1</span>
-                                        <span>{{ $persenMahasiswa }}%</span>
-                                    @endif
-                                </div>
+                        <div class="education-item">
+                            <div class="education-heading">
+                                <span>Perguruan Tinggi (S1)</span>
+                                <strong>{{ $jumlahMahasiswa }} peserta ({{ $persenMahasiswa }}%)</strong>
                             </div>
-
-                            <div class="education-card">
-                                <div class="education-top">
-                                    <span class="education-name">SMK / Vokasi</span>
-                                    <span class="education-total" style="color:#475569;">{{ $jumlahSmk }} peserta ({{ $persenSmk }}%)</span>
-                                </div>
-
-                                <div class="progress-track">
-                                    <div class="progress-bar gray" style="width:{{ $persenSmk }}%;"></div>
-                                </div>
-
-                                <div class="education-bottom">
-                                    @if ($detailSmk)
-                                        <span>Diterima: {{ $detailSmk['diterima'] ?? 0 }}</span>
-                                        <span>Sedang seleksi: {{ $detailSmk['seleksi'] ?? 0 }}</span>
-                                    @else
-                                        <span>Jenjang SMK</span>
-                                        <span>{{ $persenSmk }}%</span>
-                                    @endif
-                                </div>
+                            <div class="progress">
+                                <div class="progress-fill" style="width: {{ $persenMahasiswa }}%"></div>
+                            </div>
+                            <div class="education-detail">
+                                <span>Diterima: {{ $detailMhs['diterima'] ?? 0 }}</span>
+                                <span>Sedang seleksi: {{ $detailMhs['seleksi'] ?? 0 }}</span>
                             </div>
                         </div>
-                    </section>
 
-                    {{-- Jadwal wawancara terdekat --}}
-                    <section class="panel section-panel" id="antrean">
-                        <div class="section-heading">
+                        <div class="education-item">
+                            <div class="education-heading">
+                                <span>SMK</span>
+                                <strong style="color:#475569;">{{ $jumlahSmk }} peserta ({{ $persenSmk }}%)</strong>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-fill gray" style="width: {{ $persenSmk }}%"></div>
+                            </div>
+                            <div class="education-detail">
+                                <span>Diterima: {{ $detailSmk['diterima'] ?? 0 }}</span>
+                                <span>Sedang seleksi: {{ $detailSmk['seleksi'] ?? 0 }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel panel-body" id="antrean">
+                        <div class="panel-header">
                             <div>
-                                <h2 class="section-title">{!! $svg('calendar') !!} Jadwal Wawancara Terdekat</h2>
-                                <p class="section-subtitle">Daftar jadwal wawancara yang akan dilaksanakan</p>
+                                <h2 class="panel-title">Antrean Wawancara Prioritas</h2>
+                                <div class="panel-subtitle">
+                                    {{ $antreanWawancara }} kandidat menunggu wawancara tatap muka
+                                </div>
                             </div>
-                            <span class="count-badge">{{ $jadwalTerdekat->count() }} Jadwal</span>
+                            <a href="{{ route('admin-upt.wawancara') }}" class="panel-link">
+                                Semua ({{ $antreanWawancara }}) &rarr;
+                            </a>
                         </div>
 
-                        <div class="list">
-                            @forelse ($jadwalTerdekat as $jadwal)
+                        <div class="queue-list">
+                            @forelse ($koleksiAntrean as $item)
+                                @php
+                                    // Mendukung item berupa model JadwalWawancara maupun model Pengajuan
+                                    $isJadwal = !empty($item->pengajuan);
+                                    $pengajuan = $isJadwal ? $item->pengajuan : $item;
+                                    $jadwal = $isJadwal ? $item : ($pengajuan->jadwalWawancara?->first() ?? null);
+
+                                    $peserta = $pengajuan?->peserta;
+                                    $namaPeserta = $peserta?->nama ?? 'Nama peserta tidak tersedia';
+
+                                    $inisialPeserta = collect(preg_split('/\s+/', trim($namaPeserta)))
+                                        ->filter()
+                                        ->take(2)
+                                        ->map(fn ($kata) => mb_strtoupper(mb_substr($kata, 0, 1)))
+                                        ->implode('');
+
+                                    $instansiPeserta = $peserta?->nama_instansi ?? '';
+                                    $jurusanPeserta = $peserta?->jurusan ?? 'Magang';
+                                    $adaJadwal = !empty($jadwal?->tanggal);
+
+                                    $tanggalLabel = null;
+                                    if ($adaJadwal) {
+                                        $tanggalLabel = method_exists($jadwal->tanggal, 'translatedFormat')
+                                            ? $jadwal->tanggal->translatedFormat('d M Y')
+                                            : \Carbon\Carbon::parse($jadwal->tanggal)->translatedFormat('d M Y');
+                                    }
+
+                                    $waktuLabel = !empty($jadwal?->waktu)
+                                        ? substr((string) $jadwal->waktu, 0, 5) . ' WIB'
+                                        : null;
+                                @endphp
+
                                 <div class="queue-item">
-                                    <div class="queue-person">
-                                        <div class="queue-avatar">
-                                            {{ strtoupper(substr($jadwal->pengajuan?->peserta?->nama ?? 'P', 0, 1)) }}
+                                    <div class="queue-avatar">{{ $inisialPeserta ?: 'P' }}</div>
+                                    <div class="queue-info">
+                                        <div class="queue-name">
+                                            {{ $namaPeserta }}
+                                            @if ($instansiPeserta)
+                                                <span>{{ $instansiPeserta }}</span>
+                                            @endif
                                         </div>
-                                        <div style="min-width:0;">
-                                            <div class="queue-name">
-                                                {{ $jadwal->pengajuan?->peserta?->nama ?? 'Nama peserta tidak tersedia' }}
-                                            </div>
-                                            <div class="queue-detail">
-                                                {{ $jadwal->tanggal->translatedFormat('d M Y') }}
-                                                • {{ substr((string) $jadwal->waktu, 0, 5) }}
-                                            </div>
+                                        <div class="queue-description">
+                                            {{ $jurusanPeserta }}
+                                            @if ($tanggalLabel)
+                                                &bull; {{ $tanggalLabel }}{{ $waktuLabel ? ' ' . $waktuLabel : '' }}
+                                            @else
+                                                &bull; Menunggu penjadwalan
+                                            @endif
                                         </div>
                                     </div>
-
-                                    <span class="queue-status">Dijadwalkan</span>
+                                    <a href="{{ route('admin-upt.wawancara') }}"
+                                       class="queue-link {{ $adaJadwal ? '' : 'ghost' }}">
+                                        {{ $adaJadwal ? 'Lihat Berkas' : 'Atur Jadwal' }}
+                                    </a>
                                 </div>
                             @empty
                                 <div class="empty-state">
-                                    {!! $svg('calendar') !!}
-                                    <p>Belum ada jadwal wawancara terdekat.</p>
-                                    <p>Jadwal yang sudah dibuat akan ditampilkan di bagian ini.</p>
+                                    Belum ada kandidat dalam antrean wawancara.
                                 </div>
                             @endforelse
                         </div>
-                    </section>
+                    </div>
                 </div>
-            </div>
 
-            <p class="footer-note">
-                Sistem Informasi Manajemen Magang — Dinas Pendidikan Provinsi Jawa Timur
-            </p>
+            </section>
 
         </main>
+
     </div>
+
 </div>
+
+<script>
+    // Menu geser untuk HP / tablet
+    (function () {
+        var body = document.body;
+        var btn = document.getElementById('menu-btn');
+        var scrim = document.getElementById('scrim');
+        var sidebar = document.getElementById('sidebar');
+        if (!btn || !scrim || !sidebar) return;
+
+        function setOpen(open) {
+            body.classList.toggle('menu-open', open);
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            btn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+        }
+
+        btn.addEventListener('click', function () {
+            setOpen(!body.classList.contains('menu-open'));
+        });
+
+        scrim.addEventListener('click', function () { setOpen(false); });
+
+        sidebar.addEventListener('click', function (e) {
+            if (e.target.closest('a[href]')) setOpen(false);
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && body.classList.contains('menu-open')) {
+                setOpen(false);
+                btn.focus();
+            }
+        });
+
+        var mq = window.matchMedia('(max-width: 900px)');
+        var onChange = function (e) { if (!e.matches) setOpen(false); };
+        if (mq.addEventListener) { mq.addEventListener('change', onChange); }
+        else if (mq.addListener) { mq.addListener(onChange); }
+    })();
+</script>
 </body>
 </html>

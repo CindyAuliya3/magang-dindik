@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a56d6">
     <title>Riwayat Verifikasi | Magang Dindik Jatim</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,12 +20,18 @@
         :root {
             --blue: #0b3d9e;
             --blue2: #0a56d6;
+            --blue-hover: #0847b5;
             --text: #20212b;
             --muted: #606477;
             --soft: #8992a5;
-            --border: #e1e5ee;
+            --border: #d9dce8;
             --bg: #f7f6ff;
             --red: #c52c2c;
+            --sidebar-w: 260px;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
         }
 
         body {
@@ -32,22 +39,37 @@
             background: var(--bg);
             color: var(--text);
             font-family: 'Inter', Arial, Helvetica, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        select {
+            font-family: inherit;
         }
 
         .app {
             display: grid;
-            grid-template-columns: 222px minmax(0, 1fr);
+            grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
             min-height: 100vh;
         }
 
-        /* ================= SIDEBAR (sama dengan dashboard) ================= */
+        /* ================= SIDEBAR ================= */
         .sidebar {
             position: sticky;
             top: 0;
             display: flex;
             flex-direction: column;
             height: 100vh;
-            padding: 14px 10px 18px;
+            padding: 24px 14px 32px;
             overflow: hidden;
             background: linear-gradient(180deg, #0a5be0 0%, #0050cf 100%);
             color: white;
@@ -56,10 +78,10 @@
         .sidebar::before {
             content: "";
             position: absolute;
-            top: 70px;
-            right: -70px;
-            width: 190px;
-            height: 190px;
+            top: 90px;
+            right: -80px;
+            width: 210px;
+            height: 210px;
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.07);
             pointer-events: none;
@@ -68,10 +90,10 @@
         .sidebar::after {
             content: "";
             position: absolute;
-            bottom: -60px;
-            left: -60px;
-            width: 300px;
-            height: 300px;
+            bottom: -70px;
+            left: -70px;
+            width: 330px;
+            height: 330px;
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.07);
             pointer-events: none;
@@ -87,12 +109,12 @@
             align-items: center;
             gap: 10px;
             padding: 0 6px;
-            margin-bottom: 22px;
+            margin-bottom: 26px;
         }
 
         .brand-logo {
-            width: 40px;
-            height: 56px;
+            width: 52px;
+            height: 76px;
             flex-shrink: 0;
             object-fit: contain;
         }
@@ -105,7 +127,7 @@
 
         .brand-sub {
             margin-top: 3px;
-            color: rgba(255, 255, 255, 0.8);
+            color: rgba(255, 255, 255, 0.82);
             font-size: 10px;
             line-height: 1.4;
         }
@@ -113,34 +135,40 @@
         .nav {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
         }
 
         .nav-link {
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 11px 14px;
+            padding: 12px 16px;
             border: 0;
             border-radius: 10px;
             background: none;
             color: white;
             font-family: inherit;
-            font-size: 12px;
+            font-size: 14px;
             font-weight: 600;
+            line-height: 1.2;
             text-decoration: none;
             text-align: left;
             cursor: pointer;
         }
 
         .nav-link svg {
-            width: 16px;
-            height: 16px;
+            width: 18px;
+            height: 18px;
             flex-shrink: 0;
         }
 
         .nav-link:hover {
             background: rgba(255, 255, 255, 0.12);
+        }
+
+        .nav-link:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 2px;
         }
 
         .nav-link.active {
@@ -150,19 +178,10 @@
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
         }
 
-        .nav-link.disabled {
-            color: rgba(255, 255, 255, 0.75);
-            cursor: not-allowed;
-        }
-
-        .nav-link.disabled:hover {
-            background: none;
-        }
-
         .nav-bottom {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
             margin-top: auto;
         }
 
@@ -174,7 +193,12 @@
             width: 100%;
         }
 
-        /* ================= MAIN & TOPBAR (sama dengan dashboard) ================= */
+        /* Overlay menu (hanya HP/tablet) */
+        .scrim {
+            display: none;
+        }
+
+        /* ================= MAIN & TOPBAR ================= */
         .main {
             display: flex;
             flex-direction: column;
@@ -183,27 +207,65 @@
         }
 
         .topbar {
+            position: relative;
+            z-index: 5;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
+            min-height: 66px;
             padding: 12px 28px;
-            border-bottom: 1px solid #e3e8f5;
+            border-bottom: 2px solid var(--blue2);
             background: linear-gradient(90deg, #fff 0%, #fff 55%, #eaf1ff 100%);
             box-shadow: 0 2px 4px rgba(25, 35, 70, 0.05);
         }
 
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .topbar-left > div {
+            min-width: 0;
+        }
+
+        .menu-btn {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            padding: 0;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #fff;
+            color: var(--blue2);
+            cursor: pointer;
+        }
+
+        .menu-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
         .topbar-title {
             margin: 0;
-            font-size: 15px;
+            overflow: hidden;
+            color: var(--text);
+            font-size: 16px;
             font-weight: 700;
-            line-height: 1.2;
+            line-height: 1.25;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         .topbar-sub {
             margin: 3px 0 0;
             color: var(--muted);
-            font-size: 8px;
+            font-size: 9px;
             font-weight: 600;
             letter-spacing: 1px;
         }
@@ -211,7 +273,8 @@
         .topbar-right {
             display: flex;
             align-items: center;
-            gap: 16px;
+            flex-shrink: 0;
+            gap: 18px;
         }
 
         .bell {
@@ -224,8 +287,8 @@
         }
 
         .bell svg {
-            width: 17px;
-            height: 17px;
+            width: 18px;
+            height: 18px;
         }
 
         .user {
@@ -236,17 +299,17 @@
 
         .user-info {
             text-align: right;
-            line-height: 1.35;
+            line-height: 1.4;
         }
 
         .user-name {
-            font-size: 10px;
+            font-size: 12px;
             font-weight: 700;
         }
 
         .user-role {
             color: var(--muted);
-            font-size: 9px;
+            font-size: 11px;
             font-weight: 500;
         }
 
@@ -259,7 +322,7 @@
             border-radius: 50%;
             background: var(--blue2);
             color: white;
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 700;
         }
 
@@ -267,9 +330,9 @@
         .content {
             flex: 1;
             width: 100%;
-            max-width: 1250px;
+            max-width: 1320px;
             margin: 0 auto;
-            padding: 22px 28px 36px;
+            padding: 24px 28px 36px;
             display: flex;
             flex-direction: column;
             gap: 16px;
@@ -347,17 +410,7 @@
         }
 
         .btn:hover {
-            background: var(--blue);
-        }
-
-        .btn-outline {
-            border-color: var(--border);
-            background: white;
-            color: #334155;
-        }
-
-        .btn-outline:hover {
-            background: #f5f7fb;
+            background: var(--blue-hover);
         }
 
         /* ================= PANEL ================= */
@@ -366,7 +419,7 @@
             border: 1px solid var(--border);
             border-radius: 14px;
             background: white;
-            box-shadow: 0 2px 6px rgba(25, 35, 70, .06);
+            box-shadow: 0 2px 6px rgba(25, 35, 70, 0.06);
         }
 
         .panel-body {
@@ -462,7 +515,7 @@
 
         .filter-select:focus {
             border-color: var(--blue2);
-            box-shadow: 0 0 0 3px rgba(10, 86, 214, .1);
+            box-shadow: 0 0 0 3px rgba(10, 86, 214, 0.1);
         }
 
         .filter-bottom {
@@ -521,7 +574,7 @@
             border: 1px solid var(--border);
             border-radius: 14px;
             background: white;
-            box-shadow: 0 2px 6px rgba(25, 35, 70, .06);
+            box-shadow: 0 2px 6px rgba(25, 35, 70, 0.06);
         }
 
         .stat-top {
@@ -570,7 +623,7 @@
 
         .stat-card.primary {
             border-color: #c7dcff;
-            box-shadow: 0 3px 10px rgba(10, 86, 214, .12);
+            box-shadow: 0 3px 10px rgba(10, 86, 214, 0.12);
         }
 
         .stat-card.primary .stat-title,
@@ -626,7 +679,7 @@
             color: var(--soft);
             font-size: 9px;
             font-weight: 600;
-            letter-spacing: .6px;
+            letter-spacing: 0.6px;
             text-align: left;
             text-transform: uppercase;
         }
@@ -802,51 +855,93 @@
         }
 
         .pagination-links .disabled {
-            opacity: .4;
+            opacity: 0.4;
         }
 
-        /* ================= RESPONSIVE ================= */
+        /* ================= LAYAR SEDANG ================= */
         @media (max-width: 1250px) {
             .stats-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
-        @media (max-width: 900px) {
-            .app {
-                grid-template-columns: 1fr;
-            }
-
-            .sidebar {
-                position: relative;
-                height: auto;
-                padding: 14px 12px;
-            }
-
-            .brand {
-                margin-bottom: 14px;
-            }
-
-            .nav,
-            .nav-bottom {
-                flex-direction: row;
-                flex-wrap: wrap;
-            }
-
-            .nav-bottom {
-                margin-top: 10px;
-            }
-
-            .nav-bottom .nav-link {
-                width: auto;
-            }
-
-            .topbar {
-                padding: 12px 16px;
+        @media (max-width: 1100px) {
+            :root {
+                --sidebar-w: 232px;
             }
 
             .content {
-                padding: 16px;
+                padding: 22px 20px 36px;
+            }
+        }
+
+        /* ================= TABLET & HP: SIDEBAR JADI MENU GESER ================= */
+        @media (max-width: 900px) {
+            .app {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                z-index: 100;
+                width: min(290px, 85vw);
+                height: 100vh;
+                height: 100dvh;
+                overflow-x: hidden;
+                overflow-y: auto;
+                transform: translateX(-100%);
+                visibility: hidden;
+                transition: transform 0.25s ease, visibility 0s linear 0.25s;
+            }
+
+            body.menu-open .sidebar {
+                transform: none;
+                visibility: visible;
+                box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+                transition-delay: 0s;
+            }
+
+            .scrim {
+                display: block;
+                position: fixed;
+                inset: 0;
+                z-index: 90;
+                background: rgba(15, 23, 42, 0.5);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+            }
+
+            body.menu-open .scrim {
+                opacity: 1;
+                visibility: visible;
+                transition-delay: 0s;
+            }
+
+            .menu-btn {
+                display: inline-flex;
+            }
+
+            .topbar {
+                position: sticky;
+                top: 0;
+                z-index: 50;
+                min-height: 60px;
+                padding: 10px 16px;
+            }
+
+            .topbar-title {
+                font-size: 14px;
+            }
+
+            .topbar-sub {
+                font-size: 8px;
+            }
+
+            .content {
+                padding: 18px 16px 32px;
             }
 
             .welcome {
@@ -855,6 +950,7 @@
             }
         }
 
+        /* ================= HP ================= */
         @media (max-width: 600px) {
             .stats-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -886,6 +982,13 @@
                 flex-direction: column;
             }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            .sidebar,
+            .scrim {
+                transition: none;
+            }
+        }
     </style>
 </head>
 
@@ -893,21 +996,19 @@
 
 @php
     $icons = [
-        'grid' => '<rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect>',
-        'verify' => '<rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="m7.5 10 1.5 1.5L12 8.5M14 10h3M7.5 15l1.5 1.5L12 13.5M14 15h3"></path>',
-        'users' => '<circle cx="9" cy="8" r="3"></circle><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1"></path><circle cx="17" cy="9" r="2.2"></circle><path d="M17 14.2a4 4 0 0 1 4 3.8V19"></path>',
-        'clipboard' => '<rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h4"></path>',
-        'award' => '<circle cx="12" cy="9" r="5"></circle><path d="m8.7 13.5-1.2 7 4.5-2.5 4.5 2.5-1.2-7"></path>',
-        'history' => '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5M12 7v5l3 2"></path>',
-        'help' => '<circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7"></path><circle cx="12" cy="17" r=".5"></circle>',
-        'logout' => '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5M21 12H9"></path>',
-        'bell' => '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>',
-        'folder' => '<path d="M3 8V6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v2"></path><path d="M3 10h19l-2 8a2 2 0 0 1-2 1.5H5a2 2 0 0 1-2-2z"></path>',
-        'shield' => '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"></path><path d="m9 12 2 2 4-4"></path>',
+        'grid'     => '<rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect>',
+        'verify'   => '<rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="m7.5 10 1.5 1.5L12 8.5M14 10h3M7.5 15l1.5 1.5L12 13.5M14 15h3"></path>',
+        'history'  => '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5M12 7v5l3 2"></path>',
+        'help'     => '<circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7"></path><circle cx="12" cy="17" r=".5"></circle>',
+        'logout'   => '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5M21 12H9"></path>',
+        'bell'     => '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>',
+        'menu'     => '<path d="M4 7h16M4 12h16M4 17h16"></path>',
+        'folder'   => '<path d="M3 8V6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v2"></path><path d="M3 10h19l-2 8a2 2 0 0 1-2 1.5H5a2 2 0 0 1-2-2z"></path>',
+        'shield'   => '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"></path><path d="m9 12 2 2 4-4"></path>',
         'x-circle' => '<circle cx="12" cy="12" r="9"></circle><path d="m15 9-6 6M9 9l6 6"></path>',
-        'file' => '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h6"></path>',
-        'sliders' => '<path d="M4 6h8M20 6h-2M4 12h2M14 12h6M4 18h10M20 18h-2"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="16" cy="18" r="2"></circle>',
-        'refresh' => '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path><path d="M21 3v5h-5"></path>',
+        'file'     => '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h6"></path>',
+        'sliders'  => '<path d="M4 6h8M20 6h-2M4 12h2M14 12h6M4 18h10M20 18h-2"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="16" cy="18" r="2"></circle>',
+        'refresh'  => '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path><path d="M21 3v5h-5"></path>',
     ];
 
     $svg = fn (string $name) =>
@@ -930,8 +1031,8 @@
 
 <div class="app">
 
-    {{-- ============ SIDEBAR ============ --}}
-    <aside class="sidebar">
+    {{-- ============ SIDEBAR (di HP/tablet menjadi menu geser) ============ --}}
+    <aside class="sidebar" id="sidebar">
 
         <div class="brand">
             <img class="brand-logo"
@@ -951,15 +1052,6 @@
             <a href="{{ route('admin-pusat.verifikasi-berkas') }}" class="nav-link">
                 {!! $svg('verify') !!} Verifikasi Berkas
             </a>
-            <a href="#" class="nav-link disabled" aria-disabled="true" onclick="return false;">
-                {!! $svg('users') !!} Seleksi Wawancara
-            </a>
-            <a href="#" class="nav-link disabled" aria-disabled="true" onclick="return false;">
-                {!! $svg('clipboard') !!} Surat Penerimaan
-            </a>
-            <a href="#" class="nav-link disabled" aria-disabled="true" onclick="return false;">
-                {!! $svg('award') !!} Penerbitan Sertifikat
-            </a>
             <a href="{{ route('admin-pusat.riwayat') }}" class="nav-link active" aria-current="page">
                 {!! $svg('history') !!} Riwayat
             </a>
@@ -975,14 +1067,23 @@
 
     </aside>
 
+    {{-- Latar gelap saat menu terbuka di HP --}}
+    <div class="scrim" id="scrim" aria-hidden="true"></div>
+
     {{-- ============ MAIN ============ --}}
     <div class="main">
 
         {{-- TOPBAR --}}
         <header class="topbar">
-            <div>
-                <h2 class="topbar-title">Portal Magang Dinas Pendidikan</h2>
-                <p class="topbar-sub">PROVINSI JAWA TIMUR</p>
+            <div class="topbar-left">
+                <button type="button" class="menu-btn" id="menu-btn"
+                        aria-label="Buka menu" aria-controls="sidebar" aria-expanded="false">
+                    {!! $svg('menu') !!}
+                </button>
+                <div>
+                    <h2 class="topbar-title">Portal Magang Dinas Pendidikan</h2>
+                    <p class="topbar-sub">PROVINSI JAWA TIMUR</p>
+                </div>
             </div>
 
             <div class="topbar-right">
@@ -1316,5 +1417,43 @@
     </div>
 </div>
 
+<script>
+    // Menu geser untuk HP / tablet
+    (function () {
+        var body = document.body;
+        var btn = document.getElementById('menu-btn');
+        var scrim = document.getElementById('scrim');
+        var sidebar = document.getElementById('sidebar');
+        if (!btn || !scrim || !sidebar) return;
+
+        function setOpen(open) {
+            body.classList.toggle('menu-open', open);
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            btn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+        }
+
+        btn.addEventListener('click', function () {
+            setOpen(!body.classList.contains('menu-open'));
+        });
+
+        scrim.addEventListener('click', function () { setOpen(false); });
+
+        sidebar.addEventListener('click', function (e) {
+            if (e.target.closest('a[href]')) setOpen(false);
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && body.classList.contains('menu-open')) {
+                setOpen(false);
+                btn.focus();
+            }
+        });
+
+        var mq = window.matchMedia('(max-width: 900px)');
+        var onChange = function (e) { if (!e.matches) setOpen(false); };
+        if (mq.addEventListener) { mq.addEventListener('change', onChange); }
+        else if (mq.addListener) { mq.addListener(onChange); }
+    })();
+</script>
 </body>
 </html>

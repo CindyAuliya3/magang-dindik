@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a56d6">
     <title>Dashboard Kepala UPT TIKP | Dindik Jatim</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,18 +19,21 @@
         :root {
             --blue: #0b3d9e;
             --blue2: #0a56d6;
+            --blue-hover: #0847b5;
             --soft-blue: #6d9bf1;
             --text: #20212b;
             --muted: #606477;
-            --border: #e1e5ee;
+            --border: #d9dce8;
             --bg: #f7f6ff;
             --green: #16a34a;
-            --orange: #ea580c;
+            --orange: #d97706;
             --red: #dc2626;
+            --sidebar-w: 252px;
         }
 
         html {
             scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
         }
 
         body {
@@ -37,22 +41,38 @@
             background: var(--bg);
             color: var(--text);
             font-family: 'Inter', Arial, Helvetica, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        select,
+        input {
+            font-family: inherit;
         }
 
         .app {
             display: grid;
-            grid-template-columns: 222px minmax(0, 1fr);
+            grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
             min-height: 100vh;
         }
 
-        /* ================= SIDEBAR (sama dengan dashboard admin UPT) ================= */
+        /* ================= SIDEBAR ================= */
         .sidebar {
             position: sticky;
             top: 0;
             display: flex;
             flex-direction: column;
             height: 100vh;
-            padding: 14px 10px 18px;
+            padding: 20px 12px 24px;
             overflow: hidden;
             background: linear-gradient(180deg, #0a5be0 0%, #0050cf 100%);
             color: white;
@@ -92,12 +112,12 @@
             align-items: center;
             gap: 10px;
             padding: 0 6px;
-            margin-bottom: 22px;
+            margin-bottom: 24px;
         }
 
         .brand-logo {
-            width: 40px;
-            height: 56px;
+            width: 44px;
+            height: 62px;
             flex-shrink: 0;
             object-fit: contain;
         }
@@ -110,9 +130,33 @@
 
         .brand-sub {
             margin-top: 3px;
-            color: rgba(255, 255, 255, 0.8);
+            color: rgba(255, 255, 255, 0.82);
             font-size: 10px;
             line-height: 1.4;
+        }
+
+        .close-btn {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            margin-left: auto;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .close-btn svg {
+            width: 17px;
+            height: 17px;
         }
 
         .nav {
@@ -130,7 +174,6 @@
             border-radius: 10px;
             background: none;
             color: white;
-            font-family: inherit;
             font-size: 12px;
             font-weight: 600;
             text-decoration: none;
@@ -146,6 +189,13 @@
 
         .nav-link:hover {
             background: rgba(255, 255, 255, 0.12);
+        }
+
+        .nav-link:focus-visible,
+        .close-btn:focus-visible,
+        .menu-btn:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 2px;
         }
 
         .nav-link.active {
@@ -170,6 +220,11 @@
             width: 100%;
         }
 
+        /* Overlay menu (hanya HP/tablet) */
+        .scrim {
+            display: none;
+        }
+
         /* ================= TOPBAR ================= */
         .main {
             display: flex;
@@ -179,21 +234,58 @@
         }
 
         .topbar {
+            position: relative;
+            z-index: 5;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
+            min-height: 64px;
             padding: 12px 28px;
-            border-bottom: 1px solid #e3e8f5;
+            border-bottom: 2px solid var(--blue2);
             background: linear-gradient(90deg, #fff 0%, #fff 55%, #eaf1ff 100%);
             box-shadow: 0 2px 4px rgba(25, 35, 70, 0.05);
         }
 
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .topbar-left > div {
+            min-width: 0;
+        }
+
+        .menu-btn {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            padding: 0;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #fff;
+            color: var(--blue2);
+            cursor: pointer;
+        }
+
+        .menu-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
         .topbar-title {
             margin: 0;
+            overflow: hidden;
             font-size: 15px;
             font-weight: 700;
-            line-height: 1.2;
+            line-height: 1.25;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         .topbar-sub {
@@ -207,6 +299,7 @@
         .topbar-right {
             display: flex;
             align-items: center;
+            flex-shrink: 0;
             gap: 16px;
         }
 
@@ -236,7 +329,7 @@
         }
 
         .user-name {
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 700;
         }
 
@@ -263,7 +356,7 @@
         .content {
             flex: 1;
             width: 100%;
-            max-width: 1100px;
+            max-width: 1140px;
             margin: 0 auto;
             padding: 24px 28px 36px;
             display: flex;
@@ -277,7 +370,7 @@
             border: 1px solid var(--border);
             border-radius: 14px;
             background: #fff;
-            box-shadow: 0 2px 6px rgba(25, 35, 70, 0.07);
+            box-shadow: 0 2px 6px rgba(25, 35, 70, 0.06);
         }
 
         .section-panel {
@@ -288,22 +381,48 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 7px;
-            padding: 10px 16px;
+            gap: 6px;
+            height: 34px;
+            padding: 0 14px;
             border: 1px solid var(--border);
             border-radius: 8px;
             background: #fff;
             color: var(--blue2);
-            font-family: inherit;
             font-size: 11px;
             font-weight: 700;
             text-decoration: none;
             white-space: nowrap;
             cursor: pointer;
+            transition: 0.15s;
         }
 
         .btn:hover {
             background: #f1f5ff;
+        }
+
+        .btn-primary {
+            background: var(--blue2);
+            border-color: var(--blue2);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--blue-hover);
+        }
+
+        .link-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--blue2);
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .link-action:hover {
+            text-decoration: underline;
         }
 
         /* ================= JUDUL HALAMAN ================= */
@@ -315,7 +434,7 @@
         }
 
         .page-heading h1 {
-            margin: 0 0 7px;
+            margin: 0 0 6px;
             font-size: 22px;
             font-weight: 800;
             letter-spacing: -0.3px;
@@ -373,11 +492,11 @@
         }
 
         .stat-card {
-            padding: 16px 18px 16px;
+            padding: 16px 18px;
             border: 1px solid var(--border);
             border-radius: 12px;
             background: #fff;
-            box-shadow: 0 2px 6px rgba(25, 35, 70, 0.07);
+            box-shadow: 0 2px 6px rgba(25, 35, 70, 0.06);
         }
 
         .stat-label {
@@ -429,7 +548,7 @@
         /* ================= GRID TENGAH ================= */
         .middle-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+            grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr);
             align-items: start;
             gap: 18px;
         }
@@ -441,14 +560,14 @@
         }
 
         .panel-description {
-            margin: 5px 0 16px;
+            margin: 4px 0 16px;
             color: var(--muted);
             font-size: 10px;
             line-height: 1.6;
         }
 
         .progress-item + .progress-item {
-            margin-top: 16px;
+            margin-top: 14px;
         }
 
         .progress-heading {
@@ -473,7 +592,7 @@
         .progress-track {
             width: 100%;
             height: 7px;
-            margin: 8px 0 6px;
+            margin: 7px 0 5px;
             overflow: hidden;
             border-radius: 20px;
             background: #eceef5;
@@ -495,19 +614,19 @@
         }
 
         .section-divider {
-            margin: 18px 0 14px;
+            margin: 16px 0 14px;
             border: 0;
             border-top: 1px solid #ebedf4;
         }
 
         .subheading {
-            margin: 0 0 14px;
+            margin: 0 0 12px;
             font-size: 11px;
             font-weight: 700;
         }
 
         .empty-state {
-            padding: 22px 12px;
+            padding: 20px 12px;
             border: 1px dashed #dce2ea;
             border-radius: 11px;
             background: #fcfdff;
@@ -529,6 +648,7 @@
         .head-actions {
             display: flex;
             align-items: center;
+            flex-wrap: wrap;
             gap: 10px;
         }
 
@@ -544,7 +664,6 @@
             background-repeat: no-repeat;
             background-position: right 10px center;
             color: #334155;
-            font-family: inherit;
             font-size: 11px;
             font-weight: 500;
             appearance: none;
@@ -553,17 +672,12 @@
             cursor: pointer;
         }
 
-        .select:focus {
-            border-color: var(--blue2);
-            box-shadow: 0 0 0 3px rgba(10, 86, 214, 0.12);
-        }
-
         .period-form {
             margin: 0;
         }
 
         .breadcrumb {
-            margin: 4px 0 14px;
+            margin: 8px 0 12px;
             color: var(--muted);
             font-size: 10px;
         }
@@ -595,7 +709,7 @@
         }
 
         td {
-            padding: 15px 10px;
+            padding: 14px 10px;
             border-bottom: 1px solid #ebedf4;
             font-size: 11px;
         }
@@ -606,11 +720,6 @@
 
         tr.is-selected td {
             background: #f7faff;
-        }
-
-        .row-link {
-            color: inherit;
-            text-decoration: none;
         }
 
         .period-name {
@@ -632,28 +741,62 @@
             font-weight: 700;
         }
 
+        .person-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .person-avatar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #eef2f8;
+            color: #475569;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
         .person-name {
             font-size: 11px;
             font-weight: 700;
         }
 
         .person-sub {
-            margin-top: 3px;
+            margin-top: 2px;
             color: var(--muted);
             font-size: 9px;
         }
 
         .status {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
             padding: 4px 10px;
             border-radius: 99px;
             font-size: 9px;
             font-weight: 600;
         }
 
+        .status .s-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
         .status.success {
             background: #e3f5eb;
             color: #16834a;
+        }
+
+        .status.pending {
+            background: #fef3c7;
+            color: #b45309;
         }
 
         .status.danger {
@@ -682,11 +825,11 @@
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 18px;
-            margin-top: 4px;
+            margin-top: 14px;
         }
 
         .sim-box {
-            padding: 18px 20px 20px;
+            padding: 18px 20px;
             border: 1px solid var(--border);
             border-radius: 12px;
             background: #f9fafd;
@@ -725,13 +868,12 @@
         }
 
         .field-box input {
-            width: 70px;
+            width: 72px;
             padding: 0;
             border: 0;
             outline: none;
             background: transparent;
             color: var(--text);
-            font-family: inherit;
             font-size: 11px;
             font-weight: 700;
         }
@@ -762,9 +904,16 @@
         }
 
         .field-hint {
-            margin-top: 6px;
+            margin-top: 5px;
             color: #85899a;
             font-size: 9px;
+        }
+
+        .sim-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
         }
 
         .result-row {
@@ -821,7 +970,7 @@
             height: 100%;
             border-radius: 20px;
             background: var(--blue2);
-            transition: width .25s ease, background .25s ease;
+            transition: width 0.25s ease, background 0.25s ease;
         }
 
         .capacity-fill.over {
@@ -844,40 +993,57 @@
             color: #b42318;
         }
 
-        /* ================= MONITORING KUOTA ================= */
-        .quota-grid {
+        /* ================= LAPORAN RINGKASAN ================= */
+        .report-stats {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 12px;
+            margin-bottom: 18px;
         }
 
-        .quota-card {
+        .report-box {
             padding: 14px 16px;
             border: 1px solid var(--border);
-            border-radius: 12px;
-            background: #fafbfc;
+            border-radius: 10px;
+            background: #fafbfe;
         }
 
-        .quota-name {
-            margin-bottom: 10px;
-            font-size: 11px;
+        .report-kicker {
+            color: #7b8196;
+            font-size: 8px;
             font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
         }
 
-        .quota-numbers {
-            display: flex;
-            justify-content: space-between;
-            gap: 8px;
-            font-size: 10px;
+        .report-val {
+            margin: 8px 0 4px;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text);
         }
 
-        .quota-numbers strong {
-            color: var(--blue2);
-        }
-
-        .quota-note {
+        .report-sub {
             color: var(--muted);
             font-size: 9px;
+        }
+
+        .stage-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .stage-head .report-kicker {
+            margin: 0;
+        }
+
+        .stage-total {
+            color: var(--blue2);
+            font-size: 10px;
+            font-weight: 700;
         }
 
         /* ================= CATATAN AKSES ================= */
@@ -904,7 +1070,8 @@
 
         /* ================= LAYAR SEDANG ================= */
         @media (max-width: 1100px) {
-            .stats-grid {
+            .stats-grid,
+            .report-stats {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
@@ -914,42 +1081,78 @@
             }
         }
 
-        /* ================= HP / TABLET ================= */
+        /* ================= TABLET & HP: SIDEBAR JADI MENU GESER ================= */
         @media (max-width: 900px) {
             .app {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
             }
 
             .sidebar {
-                position: relative;
-                height: auto;
-                padding: 14px 12px;
+                position: fixed;
+                top: 0;
+                left: 0;
+                z-index: 100;
+                width: min(280px, 85vw);
+                height: 100vh;
+                height: 100dvh;
+                padding: 20px 14px 28px;
+                overflow-x: hidden;
+                overflow-y: auto;
+                transform: translateX(-100%);
+                visibility: hidden;
+                transition: transform 0.25s ease, visibility 0s linear 0.25s;
             }
 
-            .brand {
-                margin-bottom: 14px;
+            body.menu-open .sidebar {
+                transform: none;
+                visibility: visible;
+                box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+                transition-delay: 0s;
             }
 
-            .nav,
-            .nav-bottom {
-                flex-direction: row;
-                flex-wrap: wrap;
+            .close-btn {
+                display: inline-flex;
             }
 
-            .nav-bottom {
-                margin-top: 10px;
+            .scrim {
+                display: block;
+                position: fixed;
+                inset: 0;
+                z-index: 90;
+                background: rgba(15, 23, 42, 0.5);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.25s ease, visibility 0s linear 0.25s;
             }
 
-            .nav-bottom .nav-link {
-                width: auto;
+            body.menu-open .scrim {
+                opacity: 1;
+                visibility: visible;
+                transition-delay: 0s;
+            }
+
+            .menu-btn {
+                display: inline-flex;
             }
 
             .topbar {
-                padding: 12px 16px;
+                position: sticky;
+                top: 0;
+                z-index: 50;
+                min-height: 60px;
+                padding: 10px 16px;
+            }
+
+            .topbar-title {
+                font-size: 14px;
+            }
+
+            .topbar-sub {
+                font-size: 8px;
             }
 
             .content {
-                padding: 16px;
+                padding: 18px 16px 32px;
             }
 
             .page-heading {
@@ -957,13 +1160,14 @@
             }
         }
 
+        /* ================= HP ================= */
         @media (max-width: 560px) {
-            .topbar-title {
-                font-size: 13px;
-            }
-
             .user-info {
                 display: none;
+            }
+
+            .topbar-right {
+                gap: 10px;
             }
 
             .page-heading h1 {
@@ -971,12 +1175,19 @@
             }
 
             .stats-grid,
-            .quota-grid {
+            .report-stats {
                 grid-template-columns: 1fr;
             }
 
             .section-panel {
                 padding: 16px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .sidebar,
+            .scrim {
+                transition: none;
             }
         }
     </style>
@@ -991,6 +1202,8 @@
         'help' => '<circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7"></path><circle cx="12" cy="17" r=".5"></circle>',
         'logout' => '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5M21 12H9"></path>',
         'bell' => '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>',
+        'menu' => '<path d="M4 7h16M4 12h16M4 17h16"></path>',
+        'close' => '<path d="M18 6 6 18M6 6l12 12"></path>',
     ];
 
     $svg = fn (string $name) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ($icons[$name] ?? '') . '</svg>';
@@ -1013,13 +1226,11 @@
     $totalSuratTerbit = $totalSuratTerbit ?? $suratTerbaru->count();
 
     /* ---------- Kuota ---------- */
-    $totalKuota = $daftarKuota->sum('kuota');
-    $totalKuotaTerpakai = $daftarKuota->sum('diterima');
-    $totalSisaKuota = $daftarKuota->sum('sisa');
+    $totalKuota = isset($daftarKuota) ? $daftarKuota->sum('kuota') : 0;
     $kuotaPeriode = $totalKuota > 0 ? $totalKuota : ($kuotaMaksimal ?? 40);
 
     /* ---------- Data untuk simulasi ---------- */
-    $lamaPeriode = 6; // ketentuan: 1 periode = 6 bulan
+    $lamaPeriode = 6;
     $mulaiPeriode = data_get($periodeTerpilih, 'tanggal_mulai');
 
     $bulanBerjalan = $bulanBerjalan
@@ -1031,22 +1242,27 @@
     $rataPerBulan = (int) round($totalPengajuan / $bulanBerjalan);
     $tingkatPenerimaan = $totalPengajuan > 0 ? ($totalDiterima / $totalPengajuan) : 0;
 
-    /* ---------- Komposisi jenjang (opsional dari controller) ---------- */
-    $jumlahMahasiswa = (int) ($komposisiJenjang['MAHASISWA'] ?? 0);
-    $jumlahSmk = (int) ($komposisiJenjang['SMK'] ?? 0);
+    /* ---------- Komposisi jenjang ---------- */
+    $jumlahMahasiswa = (int) data_get($komposisiJenjang ?? [], 'MAHASISWA', 0);
+    $jumlahSmk = (int) data_get($komposisiJenjang ?? [], 'SMK', 0);
     $jumlahJenjang = $jumlahMahasiswa + $jumlahSmk;
-    $adaKomposisi = isset($komposisiJenjang) && $jumlahJenjang > 0;
+    $adaKomposisi = $jumlahJenjang > 0;
 
     /* ---------- Tabel "Telusuri Data" ---------- */
     $adaRingkasanPeriode = isset($ringkasanPeriode) && collect($ringkasanPeriode)->isNotEmpty();
+
+    /* ---------- Laporan ringkasan ---------- */
+    $tingkatKelulusan = $jumlahDiputuskan > 0 ? (int) round(($totalDiterima / $jumlahDiputuskan) * 100) : 0;
+    $hariWawancara = (int) ($waktuWawancara ?? 5);
+    $hariKeputusan = (int) ($waktuKeputusan ?? 2);
+    $totalHariProses = (int) ($waktuProsesRataRata ?? ($hariWawancara + $hariKeputusan));
 @endphp
 
 <div class="app">
 
-    {{-- ============ SIDEBAR ============ --}}
-    <aside class="sidebar">
+    {{-- ============ SIDEBAR (di HP/tablet menjadi menu geser) ============ --}}
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar navigasi">
         <div class="brand">
-            {{-- Logo: public/images/logo.png --}}
             <img class="brand-logo"
                  src="{{ asset('images/logo.png') }}"
                  alt="Logo Dinas Pendidikan Jawa Timur"
@@ -1055,6 +1271,9 @@
                 <div class="brand-title">Dindik Jatim</div>
                 <div class="brand-sub">Pimpinan</div>
             </div>
+            <button type="button" class="close-btn" id="close-btn" aria-label="Tutup menu">
+                {!! $svg('close') !!}
+            </button>
         </div>
 
         <nav class="nav" aria-label="Menu utama">
@@ -1078,13 +1297,22 @@
         </div>
     </aside>
 
+    {{-- Latar gelap saat menu terbuka di HP --}}
+    <div class="scrim" id="scrim" aria-hidden="true"></div>
+
     {{-- ============ KONTEN ============ --}}
     <div class="main">
 
         <header class="topbar">
-            <div>
-                <h2 class="topbar-title">Portal Magang Dinas Pendidikan</h2>
-                <p class="topbar-sub">PROVINSI JAWA TIMUR</p>
+            <div class="topbar-left">
+                <button type="button" class="menu-btn" id="menu-btn"
+                        aria-label="Buka menu" aria-controls="sidebar" aria-expanded="false">
+                    {!! $svg('menu') !!}
+                </button>
+                <div>
+                    <h2 class="topbar-title">Portal Magang Dinas Pendidikan</h2>
+                    <p class="topbar-sub">PROVINSI JAWA TIMUR</p>
+                </div>
             </div>
 
             <div class="topbar-right">
@@ -1151,7 +1379,7 @@
                     <div class="stat-label">Surat penerimaan terbit</div>
                     <div class="stat-value">{{ number_format($totalSuratTerbit, 0, ',', '.') }}</div>
                     <div class="stat-note">Peserta resmi diterima</div>
-                    <a href="#surat" class="stat-link">Lihat rincian &rsaquo;</a>
+                    <a href="#laporan" class="stat-link">Lihat rincian &rsaquo;</a>
                 </article>
 
             </section>
@@ -1330,7 +1558,6 @@
                                     </tr>
                                 @endforeach
                             @else
-                                {{-- Cadangan: hanya periode yang sedang dipilih --}}
                                 <tr class="is-selected">
                                     <td>
                                         <span class="period-name">{{ $periodeTerpilih?->nama_periode ?? 'Belum ada periode' }}</span>
@@ -1362,7 +1589,7 @@
                     <span class="sim-badge">Hanya simulasi, tidak mengubah data</span>
                 </div>
 
-                <div class="sim-grid" style="margin-top:16px;"
+                <div class="sim-grid"
                      id="simulasi-kuota"
                      data-rata="{{ $rataPerBulan }}"
                      data-lama="{{ $lamaPeriode }}"
@@ -1404,13 +1631,32 @@
                             <div class="field-name">Pertumbuhan pendaftar</div>
                             <label class="field-box editable" for="sim-growth">
                                 <span style="display:flex;align-items:center;gap:2px;">
+                                    <span>+</span>
                                     <input type="number" id="sim-growth" value="10" min="-90" max="500" step="1"
                                            inputmode="numeric" aria-label="Pertumbuhan pendaftar dalam persen">
                                     <span>%</span>
                                 </span>
                                 <span class="field-tag">Asumsi</span>
                             </label>
-                            <div class="field-hint">Ubah angka ini untuk melihat dampaknya pada proyeksi</div>
+                            <div class="field-hint">Perkiraan kenaikan pendaftar, bisa diubah</div>
+                        </div>
+
+                        <div class="field">
+                            <div class="field-name">Kuota per periode</div>
+                            <label class="field-box editable" for="sim-kuota">
+                                <span style="display:flex;align-items:center;gap:4px;">
+                                    <input type="number" id="sim-kuota" value="{{ $kuotaPeriode }}" min="0" max="1000" step="1"
+                                           inputmode="numeric" aria-label="Kuota per periode">
+                                    <span style="font-weight:500;color:var(--muted);">peserta</span>
+                                </span>
+                                <span class="field-tag">Asumsi</span>
+                            </label>
+                            <div class="field-hint">Kuota yang direncanakan, bisa diubah</div>
+                        </div>
+
+                        <div class="sim-actions">
+                            <button type="button" class="btn btn-primary" id="btn-jalankan-simulasi">Jalankan Simulasi</button>
+                            <button type="button" class="btn" id="btn-atur-ulang">Atur ulang</button>
                         </div>
                     </div>
 
@@ -1447,80 +1693,115 @@
                 </div>
             </section>
 
-            {{-- ========== MONITORING KUOTA ========== --}}
-            <section class="panel section-panel">
-                <div class="head-row" style="margin-bottom:16px;">
-                    <div>
-                        <h2 class="panel-title">Monitoring Kuota</h2>
-                        <p class="panel-description" style="margin-bottom:0;">
-                            Perbandingan kuota penerimaan dengan jumlah peserta yang telah diterima.
-                            Bagian ini hanya menampilkan data dan tidak mengubah kuota.
-                        </p>
+            {{-- ========== LAPORAN RINGKASAN ========== --}}
+            <section class="panel section-panel" id="laporan">
+                <h2 class="panel-title">Laporan Ringkasan</h2>
+                <p class="panel-description">
+                    Periode {{ $periodeTerpilih?->nama_periode ?? 'terpilih' }}. Data diambil dari basis data pendaftaran.
+                </p>
+
+                <div class="report-stats">
+                    <div class="report-box">
+                        <div class="report-kicker">MASUK SELEKSI</div>
+                        <div class="report-val">{{ $totalPengajuan }}</div>
+                        <div class="report-sub">Peserta UPT TIKP</div>
                     </div>
-                    <span class="sim-badge">
-                        Kuota {{ $totalKuota }} &bull; terpakai {{ $totalKuotaTerpakai }} &bull; sisa {{ $totalSisaKuota }}
-                    </span>
+
+                    <div class="report-box">
+                        <div class="report-kicker">TINGKAT KELULUSAN</div>
+                        <div class="report-val">{{ $tingkatKelulusan }}%</div>
+                        <div class="report-sub">{{ $totalDiterima }} diterima dari {{ $jumlahDiputuskan }} selesai seleksi</div>
+                    </div>
+
+                    <div class="report-box">
+                        <div class="report-kicker">WAKTU PROSES RATA-RATA</div>
+                        <div class="report-val">{{ $totalHariProses }} hari</div>
+                        <div class="report-sub">Dari masuk seleksi sampai surat terbit</div>
+                    </div>
+
+                    <div class="report-box">
+                        <div class="report-kicker">SURAT PENERIMAAN</div>
+                        <div class="report-val">{{ $totalSuratTerbit }}</div>
+                        <div class="report-sub">Sudah diterbitkan</div>
+                    </div>
                 </div>
 
-                @if ($daftarKuota->isNotEmpty())
-                    <div class="quota-grid">
-                        @foreach ($daftarKuota as $kuota)
-                            <div class="quota-card">
-                                <div class="quota-name">{{ $kuota['sub_unit'] }}</div>
+                <div class="stage-head">
+                    <span class="report-kicker">WAKTU PROSES RATA-RATA PER TAHAP</span>
+                    <span class="stage-total">Total {{ $totalHariProses }} hari kerja</span>
+                </div>
 
-                                <div class="quota-numbers">
-                                    <span>Kuota: {{ $kuota['kuota'] }}</span>
-                                    <strong>{{ $kuota['diterima'] }} diterima</strong>
-                                </div>
-
-                                <div class="progress-track">
-                                    <div class="progress-fill" style="width: {{ min(100, $kuota['persentase']) }}%"></div>
-                                </div>
-
-                                <div class="quota-note">Sisa {{ $kuota['sisa'] }} dari {{ $kuota['kuota'] }} kuota</div>
-                            </div>
-                        @endforeach
+                <div class="progress-item">
+                    <div class="progress-heading">
+                        <span class="plain">Wawancara dan seleksi</span>
+                        <span class="plain">{{ $hariWawancara }} hari</span>
                     </div>
-                @else
-                    <div class="empty-state">Belum ada data kuota untuk periode yang dipilih.</div>
-                @endif
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width: {{ $persen($hariWawancara, max(1, $totalHariProses)) }}%"></div>
+                    </div>
+                </div>
+
+                <div class="progress-item">
+                    <div class="progress-heading">
+                        <span class="plain">Keputusan dan surat</span>
+                        <span class="plain">{{ $hariKeputusan }} hari</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width: {{ $persen($hariKeputusan, max(1, $totalHariProses)) }}%"></div>
+                    </div>
+                </div>
             </section>
 
             {{-- ========== KEPUTUSAN TERBARU ========== --}}
             <section class="panel section-panel" id="keputusan">
                 <div class="head-row" style="margin-bottom:8px;">
                     <h2 class="panel-title">Keputusan Terbaru</h2>
-                    <span class="badge badge-light">Monitoring</span>
+                    <a href="{{ route('kepala-upt.keputusan-surat') }}" class="link-action">Lihat semua &rarr;</a>
                 </div>
 
                 <div class="table-wrapper">
                     <table>
                         <thead>
                             <tr>
-                                <th>Pengajuan</th>
-                                <th>Keputusan pimpinan</th>
-                                <th>Status</th>
-                                <th>Tanggal penetapan</th>
+                                <th>Nama &amp; institusi</th>
+                                <th>Tujuan</th>
+                                <th>Keputusan</th>
+                                <th>Tanggal</th>
                             </tr>
                         </thead>
                         <tbody>
                             @forelse ($keputusanTerbaru as $hasil)
+                                @php
+                                    $namaPeserta = $hasil->pengajuan?->peserta?->nama ?? 'Nama peserta tidak tersedia';
+                                    $institusiPeserta = $hasil->pengajuan?->peserta?->asal_instansi
+                                        ?? $hasil->pengajuan?->peserta?->institusi
+                                        ?? 'UPT TIKP';
+                                    $inisialPeserta = collect(preg_split('/\s+/', trim($namaPeserta)))
+                                        ->filter()->take(2)
+                                        ->map(fn ($kata) => mb_strtoupper(mb_substr($kata, 0, 1)))
+                                        ->implode('') ?: 'PS';
+                                @endphp
                                 <tr>
                                     <td>
-                                        <div class="person-name">
-                                            {{ $hasil->pengajuan?->peserta?->nama ?? 'Nama peserta tidak tersedia' }}
+                                        <div class="person-cell">
+                                            <span class="person-avatar">{{ $inisialPeserta }}</span>
+                                            <div>
+                                                <div class="person-name">{{ $namaPeserta }}</div>
+                                                <div class="person-sub">{{ $institusiPeserta }}</div>
+                                            </div>
                                         </div>
-                                        <div class="person-sub">UPT TIKP</div>
                                     </td>
-                                    <td>{{ $hasil->keputusan_pimpinan }}</td>
+                                    <td>UPT TIKP</td>
                                     <td>
                                         @if ($hasil->status === 'Diterima')
-                                            <span class="status success">Diterima</span>
+                                            <span class="status success"><span class="s-dot"></span> Diterima</span>
+                                        @elseif ($hasil->status === 'Ditolak')
+                                            <span class="status danger"><span class="s-dot"></span> Ditolak</span>
                                         @else
-                                            <span class="status danger">Ditolak</span>
+                                            <span class="status pending"><span class="s-dot"></span> {{ $hasil->keputusan_pimpinan ?? 'Menunggu keputusan' }}</span>
                                         @endif
                                     </td>
-                                    <td>{{ $hasil->tanggal_penetapan?->format('d M Y') ?? '-' }}</td>
+                                    <td>{{ $hasil->tanggal_penetapan?->format('j M Y') ?? '-' }}</td>
                                 </tr>
                             @empty
                                 <tr>
@@ -1532,42 +1813,9 @@
                 </div>
             </section>
 
-            {{-- ========== SURAT TERBARU ========== --}}
-            <section class="panel section-panel" id="surat">
-                <h2 class="panel-title">Surat Penerimaan Terbaru</h2>
-                <p class="panel-description">Daftar surat penerimaan yang telah diterbitkan.</p>
-
-                <div class="table-wrapper">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Nomor surat</th>
-                                <th>Peserta</th>
-                                <th>Tanggal terbit</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @forelse ($suratTerbaru as $surat)
-                                <tr>
-                                    <td>{{ $surat->nomor_surat }}</td>
-                                    <td>{{ $surat->pengajuan?->peserta?->nama ?? 'Nama peserta tidak tersedia' }}</td>
-                                    <td>{{ $surat->tanggal_terbit?->format('d M Y') ?? '-' }}</td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="3" class="td-empty">Belum ada surat penerimaan pada periode ini.</td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
             <div class="access-note">
                 <strong>Akses pimpinan</strong><br>
-                Anda dapat memantau data pengajuan, hasil seleksi, kuota, dan surat penerimaan.
-                Keputusan serta catatan disposisi dimasukkan oleh Admin berdasarkan arahan pimpinan.
-                Halaman ini tidak menyediakan akses untuk mengubah data operasional.
+                Anda dapat menelusuri data, menjalankan simulasi, dan melihat laporan. Keputusan Kepala Dinas dan catatan disposisi dimasukkan oleh Admin.
             </div>
 
             <p class="footer-note">
@@ -1579,17 +1827,66 @@
 </div>
 
 <script>
-    // Simulasi kuota: murni perhitungan di browser, tidak mengubah data apa pun.
+    // Menu geser untuk HP / tablet
+    (function () {
+        var body = document.body;
+        var btn = document.getElementById('menu-btn');
+        var closeBtn = document.getElementById('close-btn');
+        var scrim = document.getElementById('scrim');
+        var sidebar = document.getElementById('sidebar');
+        if (!btn || !scrim || !sidebar) return;
+
+        function setOpen(open) {
+            body.classList.toggle('menu-open', open);
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            btn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+        }
+
+        btn.addEventListener('click', function () {
+            setOpen(!body.classList.contains('menu-open'));
+        });
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', function () {
+                setOpen(false);
+                btn.focus();
+            });
+        }
+
+        scrim.addEventListener('click', function () { setOpen(false); });
+
+        sidebar.addEventListener('click', function (e) {
+            if (e.target.closest('a[href]')) setOpen(false);
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && body.classList.contains('menu-open')) {
+                setOpen(false);
+                btn.focus();
+            }
+        });
+
+        var mq = window.matchMedia('(max-width: 900px)');
+        var onChange = function (e) { if (!e.matches) setOpen(false); };
+        if (mq.addEventListener) { mq.addEventListener('change', onChange); }
+        else if (mq.addListener) { mq.addListener(onChange); }
+    })();
+
+    // Simulasi kuota: hanya dihitung saat tombol diklik / saat pertama kali dimuat
     (function () {
         var box = document.getElementById('simulasi-kuota');
         if (!box) return;
 
-        var rata    = parseFloat(box.dataset.rata)    || 0;
-        var lama    = parseFloat(box.dataset.lama)    || 6;
-        var tingkat = parseFloat(box.dataset.tingkat) || 0;
-        var kuota   = parseFloat(box.dataset.kuota)   || 0;
+        var rata          = parseFloat(box.dataset.rata)    || 0;
+        var lama          = parseFloat(box.dataset.lama)    || 6;
+        var tingkat       = parseFloat(box.dataset.tingkat) || 0;
+        var defaultKuota  = parseFloat(box.dataset.kuota)   || 40;
+        var defaultGrowth = 10;
 
         var growth    = document.getElementById('sim-growth');
+        var kuotaInp  = document.getElementById('sim-kuota');
+        var btnRun    = document.getElementById('btn-jalankan-simulasi');
+        var btnReset  = document.getElementById('btn-atur-ulang');
         var elMasuk   = document.getElementById('sim-masuk');
         var elTerima  = document.getElementById('sim-diterima');
         var elTeks    = document.getElementById('sim-kapasitas-teks');
@@ -1600,30 +1897,44 @@
             var g = parseFloat(growth.value);
             if (isNaN(g)) g = 0;
 
+            var k = parseFloat(kuotaInp.value);
+            if (isNaN(k) || k < 0) k = 0;
+
             var masuk  = Math.round(rata * lama * (1 + g / 100));
             var terima = Math.round(masuk * tingkat);
-            var persen = kuota > 0 ? Math.round((terima / kuota) * 100) : 0;
-            var lewat  = kuota > 0 && terima > kuota;
+            var persen = k > 0 ? Math.round((terima / k) * 100) : 0;
+            var lewat  = k > 0 && terima > k;
 
             elMasuk.textContent  = masuk;
             elTerima.textContent = terima;
-            elTeks.textContent   = terima + ' dari ' + kuota + ' (' + persen + '%)';
+            elTeks.textContent   = terima + ' dari ' + k + ' (' + persen + '%)';
             elBar.style.width    = Math.min(100, persen) + '%';
             elBar.classList.toggle('over', lewat);
             elCatatan.classList.toggle('over', lewat);
 
-            if (kuota <= 0) {
+            if (k <= 0) {
                 elCatatan.textContent = 'Data kuota belum tersedia, kapasitas tidak dapat dihitung.';
             } else if (lewat) {
-                elCatatan.textContent = 'Perkiraan diterima melebihi kuota sebanyak ' + (terima - kuota) +
+                elCatatan.textContent = 'Perkiraan diterima melebihi kuota sebanyak ' + (terima - k) +
                     ' tempat. Pertimbangkan penambahan kuota pada periode berikutnya.';
             } else {
-                elCatatan.textContent = 'Kuota masih mencukupi, tersisa ' + (kuota - terima) +
+                elCatatan.textContent = 'Kuota masih mencukupi, tersisa ' + (k - terima) +
                     ' tempat pada periode berikutnya.';
             }
         }
 
-        growth.addEventListener('input', hitung);
+        if (btnRun) {
+            btnRun.addEventListener('click', hitung);
+        }
+
+        if (btnReset) {
+            btnReset.addEventListener('click', function () {
+                growth.value = defaultGrowth;
+                kuotaInp.value = defaultKuota;
+                hitung();
+            });
+        }
+
         hitung();
     })();
 </script>

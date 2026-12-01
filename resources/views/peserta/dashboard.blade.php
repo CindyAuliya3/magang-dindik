@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a56d6">
     <title>Dashboard Peserta Magang - Dispendik Jatim</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,11 +19,17 @@
 
         :root {
             --blue: #0b3d9e;
-            --blue-hover: #09327f;
+            --blue2: #0a56d6;
+            --blue-hover: #0847b5;
             --text: #20212b;
             --muted: #606477;
             --border: #d9dce8;
             --bg: #f7f6ff;
+            --sidebar-w: 260px;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
         }
 
         body {
@@ -30,22 +37,27 @@
             background: var(--bg);
             color: var(--text);
             font-family: 'Inter', Arial, Helvetica, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body.menu-open {
+            overflow: hidden;
         }
 
         .app {
             display: grid;
-            grid-template-columns: 222px minmax(0, 1fr);
+            grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
             min-height: 100vh;
         }
 
-        /* ================= SIDEBAR (sama dengan dashboard) ================= */
+        /* ================= SIDEBAR ================= */
         .sidebar {
             position: sticky;
             top: 0;
             display: flex;
             flex-direction: column;
             height: 100vh;
-            padding: 14px 10px 18px;
+            padding: 24px 14px 32px;
             overflow: hidden;
             background: linear-gradient(180deg, #0a5be0 0%, #0050cf 100%);
             color: white;
@@ -54,10 +66,10 @@
         .sidebar::before {
             content: "";
             position: absolute;
-            top: 70px;
-            right: -70px;
-            width: 190px;
-            height: 190px;
+            top: 90px;
+            right: -80px;
+            width: 210px;
+            height: 210px;
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.07);
             pointer-events: none;
@@ -66,10 +78,10 @@
         .sidebar::after {
             content: "";
             position: absolute;
-            bottom: -60px;
-            left: -60px;
-            width: 300px;
-            height: 300px;
+            bottom: -70px;
+            left: -70px;
+            width: 330px;
+            height: 330px;
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.07);
             pointer-events: none;
@@ -83,68 +95,69 @@
         .brand {
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 0 6px;
-            margin-bottom: 22px;
+            gap: 8px;
+            padding: 0 4px;
+            margin-bottom: 26px;
         }
 
         .brand-logo {
-            width: 40px;
-            height: 56px;
+            width: 52px;
+            height: 76px;
             flex-shrink: 0;
             object-fit: contain;
         }
 
         .brand-tag {
             display: inline-block;
-            margin-bottom: 4px;
-            padding: 1px 7px;
+            margin-bottom: 5px;
+            padding: 2px 8px;
             border-radius: 99px;
             background: rgba(255, 255, 255, 0.25);
-            font-size: 7px;
+            font-size: 8px;
             font-weight: 700;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.5px;
         }
 
         .brand-title {
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
             line-height: 1.2;
         }
 
         .brand-sub {
             margin-top: 3px;
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 8px;
-            line-height: 1.4;
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 9px;
+            line-height: 1.45;
         }
 
         .nav {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
         }
 
         .nav-link {
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 11px 14px;
+            padding: 12px 16px;
             border: 0;
             border-radius: 10px;
             background: none;
             color: white;
             font-family: inherit;
-            font-size: 12px;
+            font-size: 14px;
             font-weight: 600;
+            line-height: 1.2;
             text-decoration: none;
             text-align: left;
             cursor: pointer;
         }
 
         .nav-link svg {
-            width: 16px;
-            height: 16px;
+            width: 18px;
+            height: 18px;
             flex-shrink: 0;
         }
 
@@ -152,17 +165,30 @@
             background: rgba(255, 255, 255, 0.12);
         }
 
+        .nav-link:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 2px;
+        }
+
         .nav-link.active {
             background: white;
-            color: #0a56d6;
+            color: var(--blue2);
             font-weight: 700;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Menu belum bisa dipakai (mis. belum ada pengajuan) */
+        .nav-link.is-disabled,
+        .nav-link.is-disabled:hover {
+            background: none;
+            color: rgba(255, 255, 255, 0.55);
+            cursor: not-allowed;
         }
 
         .nav-bottom {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
             margin-top: auto;
         }
 
@@ -174,19 +200,12 @@
             width: 100%;
         }
 
-                :root {
-            --blue2: #0a56d6;
+        /* Overlay menu (hanya HP/tablet) */
+        .scrim {
+            display: none;
         }
 
-        /* Logo sidebar (logo.png) */
-        .brand-logo {
-            width: 40px;
-            height: 56px;
-            flex-shrink: 0;
-            object-fit: contain;
-        }
-
-        /* ================= TOPBAR (desain baru) ================= */
+        /* ================= TOPBAR ================= */
         .main {
             display: flex;
             flex-direction: column;
@@ -195,28 +214,65 @@
         }
 
         .topbar {
+            position: relative;
+            z-index: 5;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
+            min-height: 66px;
             padding: 12px 28px;
-            border-bottom: 1px solid #e3e8f5;
+            border-bottom: 2px solid var(--blue2);
             background: linear-gradient(90deg, #fff 0%, #fff 55%, #eaf1ff 100%);
             box-shadow: 0 2px 4px rgba(25, 35, 70, 0.05);
         }
 
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .topbar-left > div {
+            min-width: 0;
+        }
+
+        .menu-btn {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            padding: 0;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #fff;
+            color: var(--blue2);
+            cursor: pointer;
+        }
+
+        .menu-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
         .topbar-title {
             margin: 0;
+            overflow: hidden;
             color: var(--text);
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 700;
-            line-height: 1.2;
+            line-height: 1.25;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         .topbar-sub {
             margin: 3px 0 0;
             color: var(--muted);
-            font-size: 8px;
+            font-size: 9px;
             font-weight: 600;
             letter-spacing: 1px;
         }
@@ -224,7 +280,8 @@
         .topbar-right {
             display: flex;
             align-items: center;
-            gap: 16px;
+            flex-shrink: 0;
+            gap: 18px;
         }
 
         .bell {
@@ -237,8 +294,8 @@
         }
 
         .bell svg {
-            width: 17px;
-            height: 17px;
+            width: 18px;
+            height: 18px;
         }
 
         .user {
@@ -249,17 +306,17 @@
 
         .user-info {
             text-align: right;
-            line-height: 1.35;
+            line-height: 1.4;
         }
 
         .user-name {
-            font-size: 10px;
+            font-size: 12px;
             font-weight: 700;
         }
 
         .user-role {
             color: var(--muted);
-            font-size: 9px;
+            font-size: 11px;
             font-weight: 500;
         }
 
@@ -267,28 +324,28 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 30px;
-            height: 30px;
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
             background: var(--blue2);
             color: #fff;
         }
 
         .avatar svg {
-            width: 15px;
-            height: 15px;
+            width: 16px;
+            height: 16px;
         }
 
         /* ================= KONTEN ================= */
         .content {
             flex: 1;
             width: 100%;
-            max-width: 1000px;
+            max-width: 1320px;
             margin: 0 auto;
-            padding: 24px 28px 36px;
+            padding: 28px 28px 40px;
             display: flex;
             flex-direction: column;
-            gap: 18px;
+            gap: 22px;
         }
 
         .card,
@@ -296,7 +353,7 @@
             position: relative;
             overflow: hidden;
             border: 1px solid var(--border);
-            border-radius: 12px;
+            border-radius: 14px;
             background: #fff;
             box-shadow: 0 2px 6px rgba(25, 35, 70, 0.08);
         }
@@ -306,19 +363,24 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            padding: 11px 18px;
+            padding: 12px 22px;
             border: 0;
-            border-radius: 7px;
+            border-radius: 8px;
             font-family: inherit;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 600;
             text-decoration: none;
             cursor: pointer;
         }
 
+        .btn:focus-visible {
+            outline: 2px solid var(--blue2);
+            outline-offset: 2px;
+        }
+
         .btn svg {
-            width: 14px;
-            height: 14px;
+            width: 15px;
+            height: 15px;
         }
 
         .btn-primary {
@@ -327,7 +389,7 @@
         }
 
         .btn-primary:hover {
-            background: #0847b5;
+            background: var(--blue-hover);
         }
 
         .btn-white {
@@ -345,24 +407,24 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 3px 10px;
+            padding: 4px 12px;
             border-radius: 99px;
             background: #e4eafb;
             color: var(--blue2);
-            font-size: 9px;
+            font-size: 11px;
             font-weight: 600;
         }
 
         .badge svg {
-            width: 11px;
-            height: 11px;
+            width: 12px;
+            height: 12px;
         }
 
         /* ================= BANNER SAMBUTAN ================= */
         .banner {
             position: relative;
             overflow: hidden;
-            padding: 20px 24px 26px;
+            padding: 22px 30px 56px;
             border-radius: 14px;
             background: linear-gradient(135deg, #0a56d6 0%, #0a5be0 60%, #0b4fc9 100%);
             color: #fff;
@@ -372,10 +434,10 @@
         .banner::before {
             content: "";
             position: absolute;
-            top: -80px;
+            top: -90px;
             right: -50px;
-            width: 270px;
-            height: 270px;
+            width: 300px;
+            height: 300px;
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.08);
         }
@@ -383,10 +445,10 @@
         .banner::after {
             content: "";
             position: absolute;
-            bottom: -70px;
-            right: 170px;
-            width: 150px;
-            height: 150px;
+            bottom: -90px;
+            right: 190px;
+            width: 190px;
+            height: 190px;
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.08);
         }
@@ -399,78 +461,81 @@
         .banner-badge {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 3px 10px;
+            gap: 7px;
+            padding: 4px 12px;
             border-radius: 99px;
             background: rgba(255, 255, 255, 0.2);
-            font-size: 9px;
+            font-size: 11px;
             font-weight: 600;
         }
 
         .banner-badge .dot {
             width: 5px;
             height: 5px;
+            flex-shrink: 0;
             border-radius: 50%;
             background: #fff;
         }
 
         .banner h1 {
-            margin: 8px 0 6px;
+            margin: 12px 0 8px;
             font-size: 26px;
             font-weight: 800;
             line-height: 1.25;
             letter-spacing: -0.3px;
+            overflow-wrap: anywhere;
         }
 
         .banner p {
-            max-width: 520px;
+            max-width: 560px;
             margin: 0;
-            color: rgba(255, 255, 255, 0.88);
-            font-size: 12px;
-            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 13px;
+            line-height: 1.55;
         }
 
         /* ================= BERANDA AWAL ================= */
         .home-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) 270px;
-            gap: 18px;
-            align-items: start;
+            grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+            gap: 24px;
+            align-items: stretch;
         }
 
         .start-card {
-            padding: 24px 26px 26px;
+            padding: 30px 32px;
         }
 
         .start-card h2 {
-            margin: 14px 0 12px;
-            font-size: 22px;
+            margin: 16px 0 12px;
+            font-size: 20px;
             font-weight: 800;
+            line-height: 1.3;
             letter-spacing: -0.3px;
         }
 
         .start-card p {
-            max-width: 330px;
-            margin: 0 0 22px;
+            max-width: 410px;
+            margin: 0 0 24px;
             color: var(--muted);
-            font-size: 11px;
-            line-height: 1.7;
+            font-size: 13px;
+            line-height: 1.6;
         }
 
         .alur-card {
-            padding: 20px 22px 22px;
+            padding: 26px 28px;
         }
 
         .alur-title {
-            margin: 0 0 16px;
-            font-size: 14px;
+            margin: 0 0 18px;
+            font-size: 15px;
             font-weight: 700;
         }
 
         .alur-list {
             display: flex;
             flex-direction: column;
-            gap: 13px;
+            gap: 16px;
             margin: 0;
             padding: 0;
             list-style: none;
@@ -503,16 +568,16 @@
 
         .alur-item strong {
             display: block;
-            font-size: 11px;
-            line-height: 1.35;
+            font-size: 12px;
+            line-height: 1.4;
         }
 
         .alur-item div span {
             display: block;
             margin-top: 2px;
             color: var(--muted);
-            font-size: 9px;
-            line-height: 1.4;
+            font-size: 10.5px;
+            line-height: 1.45;
         }
 
         /* ================= PANEL TAHAPAN ================= */
@@ -645,6 +710,13 @@
         .step-circle svg {
             width: 18px;
             height: 18px;
+        }
+
+        .step-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 0;
         }
 
         .step.done .step-circle {
@@ -780,6 +852,7 @@
             font-size: 13px;
             font-weight: 700;
             line-height: 1.4;
+            overflow-wrap: anywhere;
         }
 
         .info-sub {
@@ -789,28 +862,39 @@
             line-height: 1.5;
         }
 
+        /* Notifikasi Flash (Tengah atas layar untuk desktop & mobile) */
         .flash-success {
             position: fixed;
             top: 85px;
-            right: 25px;
+            left: 50%;
+            transform: translateX(-50%);
             z-index: 9999;
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 10px;
-            max-width: 380px;
-            padding: 14px 18px;
+            width: max-content;
+            max-width: calc(100vw - 32px);
+            padding: 14px 20px;
             border: 1px solid #a7e3c0;
             border-radius: 10px;
             background: #e9f9ef;
             color: #166534;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
             font-size: 12px;
+            font-weight: 600;
             animation: toast-in 0.3s ease;
         }
 
         @keyframes toast-in {
-            from { opacity: 0; transform: translateY(-10px); }
-            to   { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translate(-50%, -10px);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
         }
 
         .notice {
@@ -913,6 +997,7 @@
         .tile strong {
             font-size: 11px;
             line-height: 1.4;
+            overflow-wrap: anywhere;
         }
 
         .hero-actions {
@@ -923,7 +1008,7 @@
 
         .hero-actions .btn {
             padding: 10px 16px;
-            font-size: 11px;
+            font-size: 12px;
         }
 
         /* ================= DITOLAK ================= */
@@ -990,46 +1075,98 @@
             line-height: 1.6;
         }
 
-        /* ================= HP / TABLET ================= */
-        @media (max-width: 900px) {
-            .app {
-                grid-template-columns: 1fr;
-            }
-
-            .sidebar {
-                position: relative;
-                height: auto;
-                padding: 14px 12px;
-            }
-
-            .brand {
-                margin-bottom: 14px;
-            }
-
-            .nav,
-            .nav-bottom {
-                flex-direction: row;
-                flex-wrap: wrap;
-            }
-
-            .nav-bottom {
-                margin-top: 10px;
-            }
-
-            .nav-bottom .nav-link {
-                width: auto;
-            }
-
-            .topbar {
-                padding: 12px 16px;
+        /* ================= LAYAR SEDANG (laptop kecil) ================= */
+        @media (max-width: 1100px) {
+            :root {
+                --sidebar-w: 232px;
             }
 
             .content {
-                padding: 16px;
+                padding: 24px 20px 36px;
+            }
+
+            .start-card {
+                padding: 26px 24px;
+            }
+
+            .alur-card {
+                padding: 24px 22px;
+            }
+        }
+
+        /* ================= TABLET & HP: SIDEBAR JADI MENU GESER ================= */
+        @media (max-width: 900px) {
+            .app {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                z-index: 100;
+                width: min(290px, 85vw);
+                height: 100vh;
+                height: 100dvh;
+                overflow-x: hidden;
+                overflow-y: auto;
+                transform: translateX(-100%);
+                visibility: hidden;
+                transition: transform 0.25s ease, visibility 0s linear 0.25s;
+            }
+
+            body.menu-open .sidebar {
+                transform: none;
+                visibility: visible;
+                box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+                transition-delay: 0s;
+            }
+
+            .scrim {
+                display: block;
+                position: fixed;
+                inset: 0;
+                z-index: 90;
+                background: rgba(15, 23, 42, 0.5);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+            }
+
+            body.menu-open .scrim {
+                opacity: 1;
+                visibility: visible;
+                transition-delay: 0s;
+            }
+
+            .menu-btn {
+                display: inline-flex;
+            }
+
+            .topbar {
+                position: sticky;
+                top: 0;
+                z-index: 50;
+                min-height: 60px;
+                padding: 10px 16px;
+            }
+
+            .topbar-title {
+                font-size: 14px;
+            }
+
+            .topbar-sub {
+                font-size: 8px;
+            }
+
+            .content {
+                padding: 18px 16px 32px;
+                gap: 16px;
             }
 
             .home-grid {
                 grid-template-columns: 1fr;
+                gap: 16px;
             }
 
             .panel {
@@ -1045,17 +1182,152 @@
             }
         }
 
-        @media (max-width: 520px) {
-            .topbar-title {
+        /* ================= STEPPER VERTIKAL DI LAYAR KECIL ================= */
+        @media (max-width: 760px) {
+            .stepper-wrap {
+                margin: 0 0 20px;
+                padding: 0;
+                overflow: visible;
+            }
+
+            .stepper {
+                grid-template-columns: 1fr;
+                min-width: 0;
+            }
+
+            .stepper::before,
+            .stepper::after {
+                display: none;
+            }
+
+            .step {
+                flex-direction: row;
+                align-items: flex-start;
+                gap: 14px;
+                padding: 0 0 22px;
+                text-align: left;
+            }
+
+            .step:last-child {
+                padding-bottom: 0;
+            }
+
+            .step-circle {
+                margin-bottom: 0;
+            }
+
+            .step-text {
+                align-items: flex-start;
+                padding-top: 2px;
+            }
+
+            .step-name {
                 font-size: 13px;
             }
 
+            .step-sub {
+                font-size: 11px;
+            }
+
+            /* garis penghubung antar langkah */
+            .step:not(:last-child)::after {
+                content: "";
+                position: absolute;
+                top: 36px;
+                bottom: -4px;
+                left: 18.5px;
+                width: 3px;
+                border-radius: 99px;
+                background: #e3e6f1;
+            }
+
+            .step.linked:not(:last-child)::after {
+                background: var(--blue);
+            }
+        }
+
+        /* ================= HP ================= */
+        @media (max-width: 640px) {
+            .user-info {
+                display: none;
+            }
+
+            .topbar-right {
+                gap: 10px;
+            }
+
+            .flash-success {
+                top: 72px;
+                width: calc(100vw - 24px);
+                max-width: 380px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .banner {
+                padding: 18px 18px 26px;
+            }
+
             .banner h1 {
-                font-size: 20px;
+                margin: 10px 0 6px;
+                font-size: 21px;
+            }
+
+            .banner p {
+                font-size: 12.5px;
+            }
+
+            .br-desktop {
+                display: none;
+            }
+
+            .banner-badge {
+                align-items: flex-start;
+                font-size: 10.5px;
+                line-height: 1.35;
+            }
+
+            .banner-badge .dot {
+                margin-top: 5px;
+            }
+
+            .start-card {
+                padding: 22px 20px;
+            }
+
+            .start-card h2 {
+                font-size: 19px;
+            }
+
+            .start-card p {
+                max-width: none;
+            }
+
+            .start-card .btn {
+                width: 100%;
+            }
+
+            .alur-card {
+                padding: 20px;
+            }
+
+            .stage-head {
+                gap: 12px;
+                margin-bottom: 20px;
+            }
+
+            .stage-icon {
+                width: 40px;
+                height: 40px;
             }
 
             .stage-title {
+                gap: 8px;
                 font-size: 17px;
+            }
+
+            .hero-pass {
+                padding: 18px;
             }
 
             .hero-top {
@@ -1064,6 +1336,23 @@
 
             .hero-pass h2 {
                 font-size: 19px;
+            }
+
+            .hero-actions .btn {
+                flex: 1 1 100%;
+            }
+
+            .fail-head h2 {
+                font-size: 17px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .sidebar,
+            .scrim,
+            .flash-success {
+                transition: none;
+                animation: none;
             }
         }
 
@@ -1116,13 +1405,14 @@
         'rocket' => '<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"></path><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0"></path><path d="M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"></path>',
         'download' => '<path d="M12 4v12M7 11l5 5 5-5M4 20h16"></path>',
         'pin' => '<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle>',
+        'menu' => '<path d="M4 7h16M4 12h16M4 17h16"></path>',
     ];
     $svg = fn ($name) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'.($icons[$name] ?? '').'</svg>';
 
     /*
-     * Status "sudah dikirim": diutamakan dari controller ($sudahDikirim).
-     * Jika controller tidak mengirimnya, dicoba dari kolom pengajuan (dikirim_at / sudah_dikirim).
-     * Dashboard dan halaman Dokumen Magang HARUS memakai aturan yang sama.
+- Status "sudah dikirim": diutamakan dari controller ($sudahDikirim).
+- Jika controller tidak mengirimnya, dicoba dari kolom pengajuan (dikirim_at / sudah_dikirim).
+- Dashboard dan halaman Dokumen Magang HARUS memakai aturan yang sama.
      */
     $sudahDikirim = (bool) (
         $sudahDikirim
@@ -1173,10 +1463,7 @@
     // Indeks langkah yang sedang aktif (mulai dari 0)
     $tahapAktif = $nomorTahap - 1;
 
-    // Indeks langkah yang sedang aktif (mulai dari 0)
-    $tahapAktif = $nomorTahap - 1;
-
-    // Garis biru mengikuti posisi langkah aktif
+    // Garis biru (desktop) mengikuti posisi langkah aktif
     $fill = ($tahapAktif / 4) * 80;
 
     $namaTujuan = is_string($tujuan) ? $tujuan : (data_get($tujuan, 'nama') ?? data_get($tujuan, 'nama_unit') ?? '-');
@@ -1184,8 +1471,8 @@
 
 <div class="app">
 
-    {{-- ============ SIDEBAR ============ --}}
-    <aside class="sidebar">
+    {{-- ============ SIDEBAR (di HP/tablet menjadi menu geser) ============ --}}
+    <aside class="sidebar" id="sidebar">
         <div class="brand">
             {{-- Logo: public/images/logo.png --}}
             <img class="brand-logo"
@@ -1201,10 +1488,16 @@
 
         <nav class="nav" aria-label="Menu utama">
             <a href="{{ $urlBeranda }}" class="nav-link active" aria-current="page">{!! $svg('home') !!} Beranda</a>
-            <a href="{{ $urlDokumen }}" class="nav-link">{!! $svg('doc') !!} Dokumen Magang</a>
-            <a href="{{ route('peserta.surat-keterangan') }}" class="nav-link"> {!! $svg('badge') !!} Surat Keterangan </a>
-            <a href="{{ route('peserta.profil') }}" class="nav-link">{!! $svg('user') !!}Profil
-            </a>
+
+            {{-- Sebelum ada pengajuan, menu Dokumen Magang diredupkan (sesuai desain Figma) --}}
+            @if ($stepIndex < 0)
+                <span class="nav-link is-disabled" aria-disabled="true" title="Pilih tujuan magang terlebih dahulu">{!! $svg('doc') !!} Dokumen Magang</span>
+            @else
+                <a href="{{ $urlDokumen }}" class="nav-link">{!! $svg('doc') !!} Dokumen Magang</a>
+            @endif
+
+            <a href="{{ route('peserta.surat-keterangan') }}" class="nav-link">{!! $svg('badge') !!} Surat Keterangan</a>
+            <a href="{{ route('peserta.profil') }}" class="nav-link">{!! $svg('user') !!} Profil</a>
         </nav>
 
         <div class="nav-bottom">
@@ -1216,13 +1509,22 @@
         </div>
     </aside>
 
+    {{-- Latar gelap saat menu terbuka di HP --}}
+    <div class="scrim" id="scrim" aria-hidden="true"></div>
+
     {{-- ============ KONTEN ============ --}}
     <div class="main">
 
         <header class="topbar">
-            <div>
-                <h2 class="topbar-title">Portal Magang Dinas Pendidikan</h2>
-                <p class="topbar-sub">PROVINSI JAWA TIMUR</p>
+            <div class="topbar-left">
+                <button type="button" class="menu-btn" id="menu-btn"
+                        aria-label="Buka menu" aria-controls="sidebar" aria-expanded="false">
+                    {!! $svg('menu') !!}
+                </button>
+                <div>
+                    <h2 class="topbar-title">Portal Magang Dinas Pendidikan</h2>
+                    <p class="topbar-sub">PROVINSI JAWA TIMUR</p>
+                </div>
             </div>
 
             <div class="topbar-right">
@@ -1256,7 +1558,8 @@
                 <span class="banner-badge"><span class="dot"></span> Periode Pendaftaran Aktif Semester Ganjil</span>
                 <h1>Selamat Datang, {{ $namaPeserta }}!</h1>
                 <p>
-                    Pantau status pendaftaran dan informasi seleksi di lingkungan<br>
+                    Pantau status pendaftaran dan informasi seleksi di lingkungan
+                    <br class="br-desktop">
                     Dinas Pendidikan Provinsi Jawa Timur secara transparan dan terpadu.
                 </p>
             </section>
@@ -1283,8 +1586,8 @@
                             <li class="alur-item first">
                                 <span class="alur-no">1</span>
                                 <div>
-                                    <strong>Pilih tujuan magang</strong>
-                                    <span>Dinas Pusat atau UPT TIKP</span>
+                                    <strong>Pilih UPT TIKP dan isi periode magang</strong>
+                                    <span>Pendaftaran magang di UPT TIKP</span>
                                 </div>
                             </li>
                             <li class="alur-item">
@@ -1329,7 +1632,7 @@
                     <div class="stepper-wrap">
                         <ol class="stepper" style="--fill: {{ $fill }}%;">
                             @foreach ($steps as $i => $step)
-                                @php  
+                                @php
                                     $kelas = $i < $tahapAktif
                                         ? 'done'
                                         : ($i === $tahapAktif
@@ -1360,13 +1663,18 @@
                                         'fail' => 'Tidak Lolos',
                                         default => $step['sub']['pending'],
                                     };
+
+                                    // Garis penghubung ke langkah berikutnya berwarna biru (dipakai tampilan HP)
+                                    $tersambung = $i < $tahapAktif;
                                 @endphp
 
-                                <li class="step {{ $kelas }}">
+                                <li class="step {{ $kelas }}{{ $tersambung ? ' linked' : '' }}">
                                     <div class="step-circle">{!! $svg($ikon) !!}</div>
-                                    <span class="step-no">Langkah {{ $i + 1 }}</span>
-                                    <span class="step-name">{{ $step['name'] }}</span>
-                                    <span class="step-sub">{{ $subTeks }}</span>
+                                    <div class="step-text">
+                                        <span class="step-no">Langkah {{ $i + 1 }}</span>
+                                        <span class="step-name">{{ $step['name'] }}</span>
+                                        <span class="step-sub">{{ $subTeks }}</span>
+                                    </div>
                                 </li>
                             @endforeach
                         </ol>
@@ -1396,7 +1704,7 @@
                             penjadwalan wawancara atau keputusan seleksi selanjutnya.
                         </div>
                     @endif
-                                        
+
                     {{-- Wawancara --}}
                     @if ($status === 'Wawancara')
                         @if ($jadwalWawancara)
@@ -1419,7 +1727,7 @@
                                             <p class="info-label">Hari, Tanggal & Waktu</p>
                                             <p class="info-value">
                                                 {{ \Carbon\Carbon::parse($jadwalWawancara->tanggal)->translatedFormat('l, d F Y') }}
-                                                • {{ substr($jadwalWawancara->waktu, 0, 5) }} WIB
+- {{ substr($jadwalWawancara->waktu, 0, 5) }} WIB
                                             </p>
                                             <p class="info-sub">Mohon hadir tepat waktu.</p>
                                         </div>
@@ -1494,20 +1802,32 @@
                                 </div>
                             </div>
 
-                            <div class="tiles">
-                                <div class="tile">
-                                    <small>Unit Penempatan</small>
-                                    <strong>{{ $namaTujuan }}</strong>
-                                </div>
-                                <div class="tile">
-                                    <small>Periode Magang</small>
-                                    <strong>{{ data_get($hasilSeleksi, 'periode', '-') }}</strong>
-                                </div>
-                                <div class="tile">
-                                    <small>Catatan</small>
-                                    <strong>{{ data_get($hasilSeleksi, 'catatan', '-') }}</strong>
-                                </div>
+                           <div class="tiles">
+                            <div class="tile">
+                                <small>Unit Penempatan</small>
+                                <strong>{{ $namaTujuan }}</strong>
                             </div>
+
+                            <div class="tile">
+                                <small>Periode Magang</small>
+                                <strong>
+                                    @if ($pengajuan?->tanggal_mulai && $pengajuan?->tanggal_selesai)
+                                        {{ \Carbon\Carbon::parse($pengajuan->tanggal_mulai)->translatedFormat('F Y') }}
+                                        –
+                                        {{ \Carbon\Carbon::parse($pengajuan->tanggal_selesai)->translatedFormat('F Y') }}
+                                    @else
+                                        -
+                                    @endif
+                                </strong>
+                            </div>
+
+                            <div class="tile">
+                                <small>Catatan</small>
+                                <strong>
+                                    {{ $hasilSeleksi?->catatan_disposisi ?: 'Tidak ada catatan tambahan.' }}
+                                </strong>
+                            </div>
+                        </div>
 
                             <div class="hero-actions">
                                 @if ($urlSurat = data_get($suratPenerimaan, 'url'))
@@ -1571,6 +1891,45 @@
             toast.style.opacity = '0';
             setTimeout(function () { toast.remove(); }, 400);
         }, 4000);
+    })();
+
+    // Menu geser untuk HP / tablet
+    (function () {
+        var body = document.body;
+        var btn = document.getElementById('menu-btn');
+        var scrim = document.getElementById('scrim');
+        var sidebar = document.getElementById('sidebar');
+        if (!btn || !scrim || !sidebar) return;
+
+        function setOpen(open) {
+            body.classList.toggle('menu-open', open);
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            btn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+        }
+
+        btn.addEventListener('click', function () {
+            setOpen(!body.classList.contains('menu-open'));
+        });
+
+        scrim.addEventListener('click', function () { setOpen(false); });
+
+        // Menu otomatis menutup setelah salah satu tautan diketuk
+        sidebar.addEventListener('click', function (e) {
+            if (e.target.closest('a[href]')) setOpen(false);
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && body.classList.contains('menu-open')) {
+                setOpen(false);
+                btn.focus();
+            }
+        });
+
+        // Jika layar diperlebar ke ukuran desktop, pastikan kondisi menu dibersihkan
+        var mq = window.matchMedia('(max-width: 900px)');
+        var onChange = function (e) { if (!e.matches) setOpen(false); };
+        if (mq.addEventListener) { mq.addEventListener('change', onChange); }
+        else if (mq.addListener) { mq.addListener(onChange); }
     })();
 </script>
 </body>

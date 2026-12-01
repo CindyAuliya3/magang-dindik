@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Pengajuan;
+use App\Models\HasilSeleksi;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 class AdminUptSuratPenerimaanController extends Controller
@@ -23,9 +25,15 @@ class AdminUptSuratPenerimaanController extends Controller
             'suratPenerimaan',
         ])
             ->where('tujuan_magang', 'UPT TIKP')
-            ->whereHas('hasilSeleksi');
+            ->where(function ($q) {
+                $q->whereHas('jadwalWawancara', function ($jadwal) {
+                    $jadwal->where('status_kehadiran', 'Terkonfirmasi')
+                        ->where('status_pelaksanaan', '!=', 'Dibatalkan');
+                })
+                ->orWhereHas('hasilSeleksi');
+            });
 
-        // Filter pencarian peserta
+        // Filter pencarian peserta.
         if ($request->filled('cari')) {
             $cari = $request->cari;
 
@@ -35,14 +43,14 @@ class AdminUptSuratPenerimaanController extends Controller
             });
         }
 
-        // Filter jenjang pendidikan
+        // Filter jenjang pendidikan.
         if ($request->filled('jenjang') && $request->jenjang !== 'SEMUA') {
             $query->whereHas('peserta', function ($q) use ($request) {
                 $q->where('jenjang_pendidikan', $request->jenjang);
             });
         }
 
-        // Filter kategori hasil seleksi
+        // Filter kategori hasil seleksi.
         if ($request->filled('kategori')) {
             if ($request->kategori === 'DISETUJUI') {
                 $query->whereHas('hasilSeleksi', function ($q) {
@@ -65,7 +73,7 @@ class AdminUptSuratPenerimaanController extends Controller
             ->orderByDesc('id_pengajuan')
             ->get();
 
-        // Ringkasan statistik
+        // Ringkasan statistik.
         $pengajuanDiproses = Pengajuan::where('tujuan_magang', 'UPT TIKP')
             ->whereHas('hasilSeleksi');
 
@@ -106,7 +114,7 @@ class AdminUptSuratPenerimaanController extends Controller
     }
 
     /**
-     * Menampilkan halaman kelola Surat Penerimaan.
+     * Menampilkan halaman kelola hasil akhir dan Surat Penerimaan.
      */
     public function create($id)
     {
@@ -115,11 +123,21 @@ class AdminUptSuratPenerimaanController extends Controller
             'periode',
             'hasilSeleksi',
             'suratPenerimaan',
+            'jadwalWawancara',
         ])
             ->where('tujuan_magang', 'UPT TIKP')
-            ->whereHas('hasilSeleksi', function ($query) {
-                $query->where('status', 'Diterima')
-                    ->where('keputusan_pimpinan', 'Disetujui / ACC');
+            ->where(function ($query) {
+                // Peserta yang sudah konfirmasi wawancara.
+                $query->whereHas('jadwalWawancara', function ($jadwal) {
+                    $jadwal->where('status_kehadiran', 'Terkonfirmasi')
+                        ->where('status_pelaksanaan', '!=', 'Dibatalkan');
+                })
+
+                // Peserta yang sudah diterima dan perlu mengelola surat.
+                ->orWhereHas('hasilSeleksi', function ($hasil) {
+                    $hasil->where('status', 'Diterima')
+                        ->where('keputusan_pimpinan', 'Disetujui / ACC');
+                });
             })
             ->findOrFail($id);
 
@@ -129,25 +147,10 @@ class AdminUptSuratPenerimaanController extends Controller
     }
 
     /**
-     * Menyimpan Surat Penerimaan peserta.
+     * Menetapkan peserta diterima sekaligus menyimpan Surat Penerimaan.
      */
     public function store(Request $request, $id)
     {
-        $pengajuan = Pengajuan::where('tujuan_magang', 'UPT TIKP')
-            ->whereHas('hasilSeleksi', function ($query) {
-                $query->where('status', 'Diterima')
-                    ->where('keputusan_pimpinan', 'Disetujui / ACC');
-            })
-            ->findOrFail($id);
-
-        // Mencegah unggah surat lebih dari satu kali.
-        if ($pengajuan->suratPenerimaan()->exists()) {
-            return back()->withErrors([
-                'file_surat' => 'Surat Penerimaan untuk peserta ini sudah diunggah.',
-            ]);
-        }
-
-        // Validasi data dan file PDF.
         $validated = $request->validate([
             'nomor_surat' => ['required', 'string', 'max:255'],
             'tanggal_terbit' => ['required', 'date'],
@@ -156,30 +159,153 @@ class AdminUptSuratPenerimaanController extends Controller
 
         $admin = auth('petugas')->user();
 
-        // Simpan PDF ke storage/app/public/surat-penerimaan.
+        $pengajuan = Pengajuan::where('id_pengajuan', $id)
+            ->where('tujuan_magang', 'UPT TIKP')
+            ->firstOrFail();
+
+        // Pastikan peserta sudah mengonfirmasi kehadiran.
+        $jadwal = $pengajuan->jadwalWawancara()
+            ->where('status_kehadiran', 'Terkonfirmasi')
+            ->where('status_pelaksanaan', '!=', 'Dibatalkan')
+            ->orderByDesc('id_jadwal')
+            ->first();
+
+        if (!$jadwal) {
+            return back()->withErrors([
+                'file_surat' => 'Peserta belum mengonfirmasi kehadiran wawancara.',
+            ]);
+        }
+
+        if ($pengajuan->hasilSeleksi()->where('status', 'Ditolak')->exists()) {
+            return back()->withErrors([
+                'file_surat' => 'Peserta sudah ditetapkan tidak diterima.',
+            ]);
+        }
+
+        if ($pengajuan->suratPenerimaan()->exists()) {
+            return back()->withErrors([
+                'file_surat' => 'Surat Penerimaan untuk peserta ini sudah diunggah.',
+            ]);
+        }
+
+        // Simpan file PDF.
         $filePath = $request->file('file_surat')->store(
             'surat-penerimaan',
             'public'
         );
 
         try {
-            // Simpan informasi surat ke database.
-            $pengajuan->suratPenerimaan()->create([
-                'nomor_surat' => $validated['nomor_surat'],
-                'tanggal_terbit' => $validated['tanggal_terbit'],
-                'id_petugas_unggah' => $admin->id_petugas,
-                'file_path' => $filePath,
-                'tanggal_unggah' => now(),
-            ]);
-        } catch (\Throwable $e) {
-            // Hapus file jika penyimpanan database gagal.
-            Storage::disk('public')->delete($filePath);
+            DB::transaction(function () use (
+                $pengajuan,
+                $jadwal,
+                $admin,
+                $validated,
+                $filePath
+            ) {
+                // Simpan hasil seleksi sebagai Diterima.
+                HasilSeleksi::updateOrCreate(
+                    ['id_pengajuan' => $pengajuan->id_pengajuan],
+                    [
+                        'id_petugas_input' => $admin->id_petugas,
+                        'keputusan_pimpinan' => 'Disetujui / ACC',
+                        'catatan_disposisi' => null,
+                        'status' => 'Diterima',
+                        'tanggal_penetapan' => now()->toDateString(),
+                    ]
+                );
 
+                // Perbarui status pengajuan.
+                $pengajuan->update([
+                    'status_pengajuan' => 'Diterima',
+                ]);
+
+                // Tandai wawancara sudah terlaksana.
+                $jadwal->update([
+                    'status_pelaksanaan' => 'Terlaksana',
+                ]);
+
+                // Simpan informasi Surat Penerimaan.
+                $pengajuan->suratPenerimaan()->create([
+                    'nomor_surat' => $validated['nomor_surat'],
+                    'tanggal_terbit' => $validated['tanggal_terbit'],
+                    'id_petugas_unggah' => $admin->id_petugas,
+                    'file_path' => $filePath,
+                    'tanggal_unggah' => now(),
+                ]);
+            });
+        } catch (\Throwable $e) {
+            Storage::disk('public')->delete($filePath);
             throw $e;
         }
 
         return redirect()
             ->route('admin-upt.surat-penerimaan')
-            ->with('success', 'Surat Penerimaan berhasil diunggah.');
+            ->with('success', 'Peserta berhasil ditetapkan diterima dan Surat Penerimaan berhasil diunggah.');
+    }
+
+    /**
+     * Menetapkan peserta tidak diterima.
+     */
+    public function tolak($id)
+    {
+        $admin = auth('petugas')->user();
+
+        $pengajuan = Pengajuan::where('id_pengajuan', $id)
+            ->where('tujuan_magang', 'UPT TIKP')
+            ->firstOrFail();
+
+        // Pastikan peserta sudah mengonfirmasi kehadiran wawancara.
+        $jadwal = $pengajuan->jadwalWawancara()
+            ->where('status_kehadiran', 'Terkonfirmasi')
+            ->where('status_pelaksanaan', '!=', 'Dibatalkan')
+            ->orderByDesc('id_jadwal')
+            ->first();
+
+        if (!$jadwal) {
+            return back()->withErrors([
+                'status' => 'Peserta belum mengonfirmasi kehadiran wawancara.',
+            ]);
+        }
+
+        // Jangan mengubah peserta yang sudah memiliki Surat Penerimaan.
+        if ($pengajuan->suratPenerimaan()->exists()) {
+            return back()->withErrors([
+                'status' => 'Surat Penerimaan sudah diterbitkan. Keputusan tidak dapat diubah.',
+            ]);
+        }
+
+        // Jangan mengubah keputusan Diterima menjadi Ditolak.
+        if ($pengajuan->hasilSeleksi()->where('status', 'Diterima')->exists()) {
+            return back()->withErrors([
+                'status' => 'Peserta sudah ditetapkan diterima.',
+            ]);
+        }
+
+        DB::transaction(function () use ($pengajuan, $jadwal, $admin) {
+            HasilSeleksi::updateOrCreate(
+                ['id_pengajuan' => $pengajuan->id_pengajuan],
+                [
+                    'id_petugas_input' => $admin->id_petugas,
+                    'keputusan_pimpinan' => 'Ditolak',
+                    'catatan_disposisi' => null,
+                    'status' => 'Ditolak',
+                    'tanggal_penetapan' => now()->toDateString(),
+                ]
+            );
+
+            // Perbarui status pengajuan.
+            $pengajuan->update([
+                'status_pengajuan' => 'Ditolak',
+            ]);
+
+            // Tandai wawancara sudah terlaksana.
+            $jadwal->update([
+                'status_pelaksanaan' => 'Terlaksana',
+            ]);
+        });
+
+        return redirect()
+            ->route('admin-upt.surat-penerimaan')
+            ->with('success', 'Peserta berhasil ditetapkan tidak diterima.');
     }
 }
